@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <title>Miftahul Ulum EduGame</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f2;
+      color: #17382f;
+    }
+    header {
+      background: #123d32;
+      color: white;
+      padding: 24px 20px;
+      border-radius: 0 0 24px 24px;
+    }
+    header h1 { margin: 0; font-size: 23px; }
+    header p { margin-bottom: 0; color: #d4e9df; }
+    main { padding: 20px; max-width: 650px; margin: auto; }
+    .welcome {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px #0000000a;
+    }
+    .welcome h2 { margin-top: 0; }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+    .game {
+      background: white;
+      border: 0;
+      border-radius: 17px;
+      padding: 22px 12px;
+      text-align: left;
+      color: #17382f;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px #0000000a;
+    }
+    .game span {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    .game:active { transform: scale(.97); }
+    .notice {
+      margin-top: 20px;
+      padding: 16px;
+      background: #e0eee6;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MIFTAHUL ULUM</h1>
+    <p>EDU GAME • Belajar sambil bermain</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Assalamu'alaikum! 👋</h2>
+      <p>Selamat datang di dunia permainan edukasi Miftahul Ulum.</p>
+      <strong>⭐ 0 XP &nbsp; 🏆 Level 1</strong>
+    </section>
+
+    <h3>Pilih Permainan</h3>
+    <section class="games">
+      <button class="game" onclick="alert('Petualangan segera hadir!')">
+        <span>🗺️</span>Petualangan
+      </button>
+      <button class="game" onclick="alert('Kuis segera hadir!')">
+        <span>🧠</span>Kuis Pintar
+      </button>
+      <button class="game" onclick="alert('Tantangan segera hadir!')">
+        <span>🧩</span>Tantangan Otak
+      </button>
+      <button class="game" onclick="alert('Misi segera hadir!')">
+        <span>🎯</span>Misi Harian
+      </button>
+      <button class="game" onclick="alert('Ranking segera hadir!')">
+        <span>🏆</span>Ranking
+      </button>
+      <button class="game" onclick="alert('Profil segera hadir!')">
+        <span>👤</span>Profil Saya
+      </button>
+    </section>
+
+    <div class="notice">
+      <strong>📚 Semangat Belajar!</strong>
+      <p>Setiap permainan adalah kesempatan untuk menambah ilmu.</p>
+    </div>
+  </main>
+</body>
+</html>
