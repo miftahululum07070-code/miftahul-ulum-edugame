@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#061711">
-  <meta name="description" content="SHIFIR B Battle Studio - Arena kompetisi ilmu">
-  <title>SHIFIR B BATTLE STUDIO</title>
+  <meta name="description" content="SHIFIR B Battle Studio - Arena Cerdas Cermat 5 peserta">
+  <title>SHIFIR B CERDAS CERMAT</title>
   <style>
     :root{
       --bg:#061711;--panel:#0a241b;--panel2:#0d3023;--green:#0b3d2e;
@@ -57,22 +57,26 @@
     @media (orientation:landscape) and (max-height:390px) and (min-width:500px){
       .app{grid-template-rows:38px minmax(0,1fr) 36px}main{padding:3px 8px;gap:3px;grid-template-rows:24px minmax(0,1fr) auto auto}.welcome h1{font-size:13px}.welcome p{display:none}.stage-wrap{padding:3px 5px;grid-template-rows:auto minmax(34px,.8fr) minmax(42px,1fr) auto}.player-card{padding:3px 5px}.player-avatar{width:25px;height:25px}.battle-cta{padding:3px 5px}.search-btn{min-height:27px}.mode{padding:2px}.mode-icon{font-size:11px}.nav-item .ico{font-size:12px}
     }
+
+    .arena-preview{position:fixed;z-index:40;inset:0;padding:calc(10px + var(--safe-top)) clamp(10px,3vw,30px) calc(10px + var(--safe-bottom));background:radial-gradient(ellipse at 50% -10%,#1c6043,#071b13 65%,#020b07);display:grid;grid-template-rows:auto minmax(70px,.8fr) minmax(80px,1fr) auto auto;gap:clamp(7px,1.5vh,14px);overflow:hidden}.arena-preview[hidden]{display:none}.arena-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.arena-top small,.arena-stage-screen small{color:var(--gold2);font-size:7px;letter-spacing:.2em;font-weight:900}.arena-top h1{margin:3px 0 0;font-size:clamp(17px,3vw,28px);letter-spacing:.06em}.arena-top h1 span{color:var(--gold2)}.arena-back{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#ffffff0b;color:var(--cream);font-size:9px;font-weight:900}.arena-stage-screen{border:1px solid #ead8a899;border-radius:12px;background:radial-gradient(ellipse at 50% 120%,#d4ae5c55,transparent 55%),linear-gradient(145deg,#061a13,#155238,#061a13);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 0 30px #0009,0 0 25px #c9a96120}.arena-stage-screen strong{font-size:clamp(22px,6vw,48px);letter-spacing:.1em;text-shadow:0 0 20px #c9a96188}.arena-stage-screen span{font-size:8px;letter-spacing:.18em;color:#c4d4c8}.arena-podiums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.2vw,12px);align-items:end}.arena-podium{min-width:0;height:85%;border:1px solid #ead8a855;border-radius:9px 9px 3px 3px;background:linear-gradient(#1b5038,#061910);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.5vh,14px);box-shadow:inset 0 0 18px #c9a96112}.arena-podium:nth-child(3){height:100%;border-color:var(--gold2);box-shadow:0 0 22px #c9a96130}.arena-podium small{font-size:clamp(6px,1vw,9px);color:var(--gold2);font-weight:900}.arena-podium b{font-size:clamp(6px,1vw,10px);color:#c0d0c5}.arena-podium span{font-size:clamp(20px,4vw,34px);font-weight:1000;color:var(--gold2)}.arena-rounds{display:grid;grid-template-columns:1fr 1fr;gap:8px}.round-card{padding:9px;border:1px solid var(--line);border-radius:9px;background:#ffffff08;display:grid;grid-template-columns:1fr auto;gap:3px 8px}.round-card small{grid-column:1/-1;color:var(--gold2);font-size:7px;letter-spacing:.15em}.round-card b{font-size:clamp(8px,1.4vw,12px)}.round-card strong{grid-row:2/4;grid-column:2;color:var(--gold2);font-size:clamp(17px,3vw,25px);align-self:center}.round-card span{color:#a9c1b2;font-size:7px}.arena-note{margin:0;text-align:center;color:#9fb4a6;font-size:7px;line-height:1.4}
+    @media(orientation:landscape) and (max-height:620px){.arena-preview{grid-template-rows:auto minmax(50px,.7fr) minmax(65px,1fr) auto auto;gap:5px;padding:5px 12px}.arena-top h1{font-size:17px}.arena-stage-screen strong{font-size:clamp(18px,4vw,30px)}.arena-podium{gap:4px}.arena-podium span{font-size:20px}.round-card{padding:5px 8px}.arena-note{font-size:6px}}
+    @media(max-width:420px) and (orientation:portrait){.arena-preview{grid-template-rows:auto minmax(70px,.7fr) minmax(90px,1fr) auto auto}.arena-podium small{font-size:5px}.arena-podium b{font-size:5px}.arena-rounds{gap:5px}.round-card{padding:7px}.round-card b{font-size:7px}}
     @media(prefers-reduced-motion:no-preference){.stage-screen{animation:glow 5s ease-in-out infinite alternate}.brand-mark{animation:brandGlow 4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:inset 0 0 24px #0008,0 0 25px #c9a96138}}@keyframes brandGlow{to{box-shadow:0 0 23px #c9a96144}}}
   </style>
 </head>
 <body>
   <div class="app">
     <header class="topbar">
-      <div class="brand"><div class="brand-mark" aria-label="Logo SHIFIR B">SB</div><div class="brand-copy"><strong>SHIFIR B BATTLE STUDIO</strong><small>INTELLIGENCE COMPETITION ARENA</small></div></div>
+      <div class="brand"><div class="brand-mark" aria-label="Logo SHIFIR B">SB</div><div class="brand-copy"><strong>SHIFIR B CERDAS CERMAT</strong><small>INTELLIGENCE COMPETITION ARENA</small></div></div>
       <div class="top-actions"><button class="sound-toggle" id="soundToggle" type="button" aria-label="Matikan suara" aria-pressed="true" title="Suara aktif">♫</button><div class="xp-chip">✦ <b>-- XP</b></div><div class="level-chip">LV --</div></div>
     </header>
 
     <main>
-      <section class="welcome"><div class="eyebrow">THE STUDIO IS NOW OPEN</div><h1>SELAMAT DATANG <span>DI STUDIO SHIFIR!</span></h1><p>Studio sudah dibuka. Saatnya buktikan kemampuanmu!</p></section>
+      <section class="welcome"><div class="eyebrow">SATU ARENA · SATU PERTANDINGAN</div><h1>SELAMAT DATANG <span>DI ARENA SHIFIR!</span></h1><p>Lima peserta · 10 soal bergilir · 10 soal rebutan</p></section>
 
       <section class="stage-wrap" aria-label="Panggung utama Battle Studio">
-        <div class="stage-head"><span class="stage-label">PANGGUNG UTAMA</span><span class="live-label"><i></i> STUDIO STANDBY</span></div>
-        <div class="stage-screen"><div class="light-beams"><i></i><i></i><i></i><i></i><i></i></div><div class="screen-kicker">MIFTAHUL ULUM PRESENTS</div><div class="screen-title">BATTLE STUDIO</div><div class="screen-sub">THINK FAST · ANSWER SMART · BE THE CHAMPION</div></div>
+        <div class="stage-head"><span class="stage-label">PANGGUNG UTAMA</span><span class="live-label"><i></i> MENUNGGU PESERTA</span></div>
+        <div class="stage-screen"><div class="light-beams"><i></i><i></i><i></i><i></i><i></i></div><div class="screen-kicker">MIFTAHUL ULUM PRESENTS</div><div class="screen-title">CERDAS CERMAT</div><div class="screen-sub">5 PESERTA · 20 SOAL · SATU JUARA</div></div>
         <div class="podium-floor"><div class="podiums">
           <div class="podium"><span class="podium-number">PODIUM 01</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
           <div class="podium"><span class="podium-number">PODIUM 02</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
@@ -80,38 +84,37 @@
           <div class="podium"><span class="podium-number">PODIUM 04</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
           <div class="podium"><span class="podium-number">PODIUM 05</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
         </div></div>
-        <p class="stage-caption">LIMA PODIUM KOMPETISI · PESERTA TAMPIL SETELAH TERHUBUNG KE SISTEM PERTANDINGAN</p>
+        <p class="stage-caption">LIMA PODIUM · PESERTA AKAN MUNCUL SETELAH MATCHMAKING TERHUBUNG</p>
       </section>
 
       <section class="player-card" aria-label="Profil pemain"><div class="player-avatar">♟</div><div class="player-info"><strong>PROFIL PEMAIN</strong><small>Nama · ID murid · avatar</small></div><span class="profile-state">BELUM TERHUBUNG</span><div class="player-stats"><div><b>--</b><span>BATTLE</span></div><div><b>--</b><span>BENAR</span></div><div><b>--</b><span>STREAK</span></div></div></section>
 
-      <section class="battle-cta"><div class="cta-copy"><div class="cta-kicker">MODE KOMPETISI UTAMA</div><h2>SIAP MEMASUKI ARENA?</h2><p>Matchmaking otomatis · 2–5 murid</p></div><button class="search-btn" id="openMatchmaking" type="button">⚔ CARI LAWAN</button></section>
+      <section class="battle-cta"><div class="cta-copy"><div class="cta-kicker">PERTANDINGAN TUNGGAL</div><h2>SIAP BERTANDING CERDAS CERMAT?</h2><p>Kumpulkan tepat 5 peserta untuk memulai</p></div><button class="search-btn" id="openMatchmaking" type="button">CARI 4 LAWAN</button></section>
 
-      <section class="modes" aria-label="Mode permainan">
-        <button class="mode" type="button" data-mode="BATTLE CLASS"><span class="mode-icon">⚔</span><span class="mode-copy"><strong>BATTLE CLASS</strong><small>2–5 pemain</small></span></button>
-        <button class="mode" type="button" data-mode="TANTANGAN HARIAN"><span class="mode-icon">🎯</span><span class="mode-copy"><strong>TANTANGAN HARIAN</strong><small>Misi harian</small></span></button>
-        <button class="mode" type="button" data-mode="MARATHON ILMU"><span class="mode-icon">♜</span><span class="mode-copy"><strong>MARATHON ILMU</strong><small>Uji ketahanan</small></span></button>
-        <button class="mode" type="button" data-mode="DUEL ILMU"><span class="mode-icon">⚡</span><span class="mode-copy"><strong>DUEL ILMU</strong><small>1 lawan 1</small></span></button>
-        <button class="mode" type="button" data-mode="HALL OF CHAMPIONS"><span class="mode-icon">♛</span><span class="mode-copy"><strong>HALL OF CHAMPIONS</strong><small>Para juara</small></span></button>
+      <section class="modes" aria-label="Aturan pertandingan" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="mode"><span class="mode-icon">①</span><span class="mode-copy"><strong>10 SOAL BERGILIR</strong><small style="display:block">Peserta menjawab satu per satu sesuai giliran</small></span></div>
+        <div class="mode"><span class="mode-icon">⚡</span><span class="mode-copy"><strong>10 SOAL REBUTAN</strong><small style="display:block">Semua peserta berebut kesempatan menjawab</small></span></div>
       </section>
     </main>
 
-    <nav class="bottom-nav" aria-label="Navigasi utama">
-      <button class="nav-item active" type="button" data-nav="Markas"><span class="ico">⌂</span><span>MARKAS</span></button>
-      <button class="nav-item" type="button" data-nav="Arena"><span class="ico">⚔</span><span>ARENA</span></button>
-      <button class="nav-item" type="button" data-nav="Peringkat"><span class="ico">♛</span><span>PERINGKAT</span></button>
-      <button class="nav-item" type="button" data-nav="Profil"><span class="ico">◎</span><span>PROFIL</span></button>
-    </nav>
+    <div class="bottom-nav" aria-label="Status aplikasi"><div style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;color:#a9c1b2;font-size:7px;letter-spacing:.16em;font-weight:900">SHIFIR B · ARENA CERDAS CERMAT · 5 PESERTA</div></div>
   </div>
 
   <div class="backdrop" id="matchModal" role="dialog" aria-modal="true" aria-labelledby="matchTitle">
-    <section class="modal"><div class="modal-head"><h2 id="matchTitle">BATTLE CLASS MATCHMAKING</h2><button class="close" id="closeMatchmaking" type="button" aria-label="Tutup">×</button></div>
-      <p>Mode Battle Class dirancang untuk mempertemukan 2–5 murid. Lima peserta terkumpul: pertandingan dimulai. Jika 30 detik berakhir dengan minimal dua peserta, pertandingan dapat dimulai.</p>
-      <div class="notice-box"><b>STATUS: BELUM TERHUBUNG KE SERVER</b><br>Ini hanya tampilan antarmuka. Antrean, pencarian lawan, dan pertandingan multiplayer belum aktif.</div>
+    <section class="modal"><div class="modal-head"><h2 id="matchTitle">RUANG TUNGGU PERTANDINGAN</h2><button class="close" id="closeMatchmaking" type="button" aria-label="Tutup">×</button></div>
+      <p>Satu pertandingan membutuhkan tepat <b>5 peserta</b>. Setelah peserta kelima bergabung, seluruh peserta akan masuk ke Arena Cerdas Cermat secara bersamaan.</p>
+      <div class="notice-box"><b>STATUS: TAMPILAN TAHAP PERTAMA</b><br>Pencarian lawan online belum dihubungkan ke Supabase. Lima slot di bawah ini adalah rancangan tampilan, bukan peserta online sungguhan.</div>
       <div class="modal-slots"><div class="modal-slot"><b>SLOT 01</b><span>＋</span><small>KOSONG</small></div><div class="modal-slot"><b>SLOT 02</b><span>＋</span><small>KOSONG</small></div><div class="modal-slot"><b>SLOT 03</b><span>＋</span><small>KOSONG</small></div><div class="modal-slot"><b>SLOT 04</b><span>＋</span><small>KOSONG</small></div><div class="modal-slot"><b>SLOT 05</b><span>＋</span><small>KOSONG</small></div></div>
       <button class="modal-action" type="button" disabled>MENUNGGU INTEGRASI SUPABASE</button>
     </section>
   </div>
+  <section class="arena-preview" id="arenaPreview" aria-label="Pratinjau Arena Cerdas Cermat" hidden>
+    <div class="arena-top"><div><small>SHIFIR B BATTLE STUDIO PRESENTS</small><h1>ARENA <span> CERDAS CERMAT</span></h1></div><button type="button" id="backToLobby" class="arena-back">KEMBALI</button></div>
+    <div class="arena-stage-screen"><small>PERTANDINGAN UTAMA</small><strong>THE BATTLE BEGINS</strong><span>5 PESERTA · 1 PERTANDINGAN · 1 JUARA</span></div>
+    <div class="arena-podiums"><div class="arena-podium"><small>PODIUM 01</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 02</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 03</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 04</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 05</small><b>MENUNGGU</b><span>0</span></div></div>
+    <div class="arena-rounds"><div class="round-card"><small>BABAK 1</small><b>PERTANYAAN BERGILIR</b><strong>0 / 10</strong><span>Giliran peserta satu per satu</span></div><div class="round-card"><small>BABAK 2</small><b>PERTANYAAN REBUTAN</b><strong>0 / 10</strong><span>Semua peserta dapat berebut</span></div></div>
+    <p class="arena-note">PRATINJAU TAMPILAN ARENA · Soal, jawaban, giliran, dan skor akan diaktifkan setelah integrasi sistem pertandingan.</p>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -286,31 +289,29 @@
         modal.classList.remove('open');
         document.getElementById('openMatchmaking').focus();
       }
-      document.getElementById('openMatchmaking').addEventListener('click', openMatchmaking);
       document.getElementById('closeMatchmaking').addEventListener('click', closeMatchmaking);
       modal.addEventListener('click', event => { if (event.target === modal) closeMatchmaking(); });
       document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeMatchmaking(); });
-      document.querySelectorAll('[data-mode]').forEach(button => {
-        button.addEventListener('click', () => {
-          const mode = button.dataset.mode;
-          if (mode === 'BATTLE CLASS') openMatchmaking();
-          else showToast(mode + ' akan diaktifkan pada tahap berikutnya.');
-        });
+      const arenaPreview = document.getElementById('arenaPreview');
+      document.getElementById('backToLobby').addEventListener('click', () => {
+        arenaPreview.hidden = true;
+        stopArenaMusic();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       });
-      document.querySelectorAll('[data-nav]').forEach(button => {
-        button.addEventListener('click', () => {
-          document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-          button.classList.add('active');
-          if (button.dataset.nav === 'Arena') {
-            showToast('Selamat datang di Arena Studio Shifir!');
-            playArenaWelcome();
-          } else {
-            stopArenaMusic();
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            showToast(button.dataset.nav + ' akan dihubungkan pada tahap berikutnya.');
-          }
-        });
+      // Tombol ini membuka pratinjau visual saja. Matchmaking nyata menunggu integrasi Supabase.
+      document.getElementById('openMatchmaking').addEventListener('click', () => {
+        openMatchmaking();
       });
+      const previewButton = document.createElement('button');
+      previewButton.type = 'button';
+      previewButton.className = 'modal-action';
+      previewButton.textContent = 'LIHAT PRATINJAU ARENA';
+      previewButton.addEventListener('click', () => {
+        closeMatchmaking();
+        arenaPreview.hidden = false;
+        playArenaWelcome();
+      });
+      document.querySelector('#matchModal .modal').appendChild(previewButton);
     })();
   </script>
 </body>
