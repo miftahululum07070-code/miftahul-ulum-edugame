@@ -37,6 +37,26 @@
     @media(min-width:700px){main{padding:10px 24px;gap:9px}.app{grid-template-rows:64px minmax(0,1fr) 58px}.welcome h1{font-size:30px}.stage-wrap{max-width:900px;width:100%;justify-self:center}.stage-screen{min-height:90px}.podium{padding:8px}.podium-avatar{width:34px;height:34px}.podium strong{font-size:9px}.podium small{font-size:8px}.mode{gap:8px}.mode-icon{font-size:20px}.mode strong{font-size:9px}.mode small{display:block;margin-top:3px;color:#9daf9f;font-size:7px}}
     @media(max-height:620px){.app{grid-template-rows:44px minmax(0,1fr) 43px}.brand-mark{width:31px;height:31px;flex-basis:31px}.topbar{padding-top:2px;padding-bottom:2px}main{gap:4px;padding-top:4px;padding-bottom:4px}.welcome h1{font-size:clamp(15px,3.4vh,22px)}.stage-wrap{padding:5px 7px;gap:3px}.stage-screen{min-height:54px}.podium{height:82%;padding-top:3px}.podium:nth-child(3){height:100%}.podium-avatar{width:21px;height:21px;margin:3px auto}.player-card{padding:4px 7px}.player-avatar{width:29px;height:29px}.battle-cta{padding:5px 8px}.search-btn{min-height:31px}.nav-item .ico{font-size:14px}}
     @media(max-width:360px){.brand-copy small{font-size:6px}.xp-chip,.level-chip{padding:6px;font-size:8px}.profile-state{display:none}.player-stats{gap:5px}.player-stats div{min-width:20px}.mode{gap:2px}.mode strong{font-size:5px}.stage-caption{font-size:5px}}
+    /* Tata letak khusus HP landscape: panggung di kiri, panel aksi di kanan. */
+    @media (orientation:landscape) and (max-height:620px) and (min-width:500px){
+      .app{grid-template-rows:42px minmax(0,1fr) 42px}
+      .topbar{padding:2px 14px;gap:6px}.brand-mark{width:30px;height:30px;flex-basis:30px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:6px}.sound-toggle{width:27px;height:27px;flex-basis:27px}.xp-chip,.level-chip{padding:5px 7px;font-size:8px}
+      main{padding:5px 10px;gap:5px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:30px minmax(0,1fr);grid-template-areas:"welcome welcome" "stage side"}
+      .welcome{grid-area:welcome;flex-direction:row;align-items:center;justify-content:center;gap:9px;white-space:nowrap}.eyebrow{font-size:6px}.welcome h1{margin:0;font-size:clamp(13px,2.8vw,19px)}.welcome p{font-size:7px}
+      .stage-wrap{grid-area:stage;width:100%;max-width:none;padding:5px 7px;gap:3px;grid-template-rows:auto minmax(42px,.8fr) minmax(54px,1fr) auto;border-radius:11px}
+      .stage-label{font-size:7px}.live-label{font-size:6px}.stage-screen{padding:3px}.screen-kicker{font-size:5px}.screen-title{font-size:clamp(17px,3vw,25px);margin:2px 0}.screen-sub{font-size:5px}.light-beams i{height:30px}
+      .podium-floor{padding:4px 2px 3px}.podium{padding:3px 1px 2px}.podium-number{font-size:clamp(5px,.8vw,7px)}.podium-avatar{width:clamp(18px,3vh,25px);height:clamp(18px,3vh,25px);margin:2px auto;font-size:10px}.podium strong{font-size:clamp(5px,.8vw,7px)}.podium small{font-size:5px;margin-top:1px}.stage-caption{font-size:5px}
+      .player-card{grid-area:profile;padding:5px 7px;gap:6px}.player-avatar{width:30px;height:30px;font-size:14px}.player-info strong{font-size:8px}.player-info small{font-size:6px}.profile-state{font-size:5px;padding:4px}.player-stats{gap:7px}.player-stats div{min-width:19px}.player-stats b{font-size:9px}.player-stats span{font-size:4px}
+      .battle-cta{grid-area:cta;padding:5px 7px;gap:5px}.cta-kicker{font-size:5px}.battle-cta h2{font-size:clamp(9px,1.5vw,12px);margin:2px 0}.battle-cta p{font-size:6px}.search-btn{min-width:100px;min-height:31px;padding:5px 7px;font-size:9px}
+      .modes{grid-area:modes;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}.mode{padding:3px 2px;gap:3px;flex-direction:column}.mode-icon{font-size:13px}.mode strong{font-size:clamp(6px,.9vw,8px);white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1}.mode small{display:none}
+      /* Panel kanan memakai display:contents agar bagian tetap mengisi grid utama. */
+      .player-card,.battle-cta,.modes{min-height:0}
+      main{grid-template-rows:30px minmax(0,1fr) auto auto;grid-template-areas:"welcome welcome" "stage profile" "stage cta" "stage modes"}
+      .bottom-nav{padding:2px 8px}.nav-item{font-size:5px}.nav-item .ico{font-size:14px}
+    }
+    @media (orientation:landscape) and (max-height:390px) and (min-width:500px){
+      .app{grid-template-rows:38px minmax(0,1fr) 36px}main{padding:3px 8px;gap:3px;grid-template-rows:24px minmax(0,1fr) auto auto}.welcome h1{font-size:13px}.welcome p{display:none}.stage-wrap{padding:3px 5px;grid-template-rows:auto minmax(34px,.8fr) minmax(42px,1fr) auto}.player-card{padding:3px 5px}.player-avatar{width:25px;height:25px}.battle-cta{padding:3px 5px}.search-btn{min-height:27px}.mode{padding:2px}.mode-icon{font-size:11px}.nav-item .ico{font-size:12px}
+    }
     @media(prefers-reduced-motion:no-preference){.stage-screen{animation:glow 5s ease-in-out infinite alternate}.brand-mark{animation:brandGlow 4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:inset 0 0 24px #0008,0 0 25px #c9a96138}}@keyframes brandGlow{to{box-shadow:0 0 23px #c9a96144}}}
   </style>
 </head>
@@ -143,12 +163,14 @@
           if (!soundEnabled || ctx.state !== 'running') return;
           const now = ctx.currentTime + 0.01;
           if (kind === 'battle') {
-            tone(ctx, 260, 390, now, .16, .15, 'triangle');
-            tone(ctx, 390, 620, now + .075, .2, .12, 'sine');
-            tone(ctx, 130, 95, now, .22, .07, 'sine');
+            tone(ctx, 180, 260, now, .22, .19, 'sawtooth');
+            tone(ctx, 360, 560, now + .07, .24, .14, 'triangle');
+            tone(ctx, 720, 980, now + .16, .18, .075, 'sine');
+            tone(ctx, 92, 58, now, .3, .095, 'sine');
           } else if (kind === 'select') {
-            tone(ctx, 520, 760, now, .09, .09, 'sine');
-            tone(ctx, 780, 980, now + .065, .11, .07, 'triangle');
+            tone(ctx, 440, 660, now, .12, .12, 'triangle');
+            tone(ctx, 660, 880, now + .07, .14, .095, 'sine');
+            tone(ctx, 990, 1180, now + .13, .10, .045, 'sine');
           } else if (kind === 'menu') {
             tone(ctx, 430, 610, now, .075, .07, 'sine');
             tone(ctx, 610, 470, now + .045, .09, .05, 'sine');
@@ -164,12 +186,78 @@
           ctx.resume().then(play).catch(() => {});
         }
       }
+      // Musik arena orisinal bernuansa cinematic game. Dimulai hanya setelah pemain
+      // menyentuh menu ARENA, sesuai kebijakan autoplay browser.
+      let arenaMusicNodes = [];
+      let arenaMusicTimer = null;
+      let arenaMusicStep = 0;
+      function stopArenaMusic() {
+        if (arenaMusicTimer) { clearInterval(arenaMusicTimer); arenaMusicTimer = null; }
+        arenaMusicNodes.forEach(node => { try { node.stop(); } catch (_) {} });
+        arenaMusicNodes = [];
+      }
+      function playArenaNote(ctx, frequency, when, duration, volume) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(frequency, when);
+        filter.type = 'lowpass'; filter.frequency.value = 1500;
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.linearRampToValueAtTime(volume, when + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        osc.start(when); osc.stop(when + duration + 0.03);
+      }
+      function startArenaMusic() {
+        if (!soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const begin = () => {
+          if (!soundEnabled || ctx.state !== 'running' || arenaMusicTimer) return;
+          // Pad lembut tiga nada, volume rendah agar sapaan tetap terdengar.
+          [110, 164.81, 220].forEach((hz, index) => {
+            const osc = ctx.createOscillator(); const gain = ctx.createGain();
+            osc.type = index === 0 ? 'sine' : 'triangle'; osc.frequency.value = hz;
+            gain.gain.value = index === 0 ? 0.018 : 0.009;
+            osc.connect(gain); gain.connect(ctx.destination); osc.start();
+            arenaMusicNodes.push(osc);
+          });
+          const notes = [440, 523.25, 659.25, 523.25, 392, 493.88, 587.33, 493.88];
+          arenaMusicTimer = setInterval(() => {
+            if (!soundEnabled || ctx.state !== 'running') return;
+            const note = notes[arenaMusicStep++ % notes.length];
+            playArenaNote(ctx, note, ctx.currentTime + 0.02, 0.48, 0.018);
+          }, 520);
+        };
+        if (ctx.state === 'running') begin(); else ctx.resume().then(begin).catch(() => {});
+      }
+      function speakArenaWelcome() {
+        if (!soundEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance('Selamat datang di Studio Shifir. Bersiaplah memasuki arena!');
+          utterance.lang = 'id-ID'; utterance.rate = 0.88; utterance.pitch = 0.82; utterance.volume = 1;
+          const voices = window.speechSynthesis.getVoices();
+          const indoVoice = voices.find(voice => /^id(-|_)/i.test(voice.lang));
+          if (indoVoice) utterance.voice = indoVoice;
+          window.speechSynthesis.speak(utterance);
+        } catch (_) {}
+      }
+      function playArenaWelcome() {
+        if (!soundEnabled) return;
+        playUISound('battle');
+        startArenaMusic();
+        // Jeda singkat memberi ruang untuk bunyi pembuka sebelum narasi.
+        setTimeout(speakArenaWelcome, 420);
+      }
       updateSoundButton();
       soundButton.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         try { localStorage.setItem('shifirLobbySound', soundEnabled ? 'on' : 'off'); } catch (_) {}
         updateSoundButton();
         if (soundEnabled) playUISound('select');
+        else { stopArenaMusic(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
       });
 
       // Satu pengendali untuk semua tombol lobby agar tidak ada suara ganda.
@@ -213,7 +301,14 @@
         button.addEventListener('click', () => {
           document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
           button.classList.add('active');
-          showToast(button.dataset.nav + ' akan dihubungkan pada tahap berikutnya.');
+          if (button.dataset.nav === 'Arena') {
+            showToast('Selamat datang di Arena Studio Shifir!');
+            playArenaWelcome();
+          } else {
+            stopArenaMusic();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            showToast(button.dataset.nav + ' akan dihubungkan pada tahap berikutnya.');
+          }
         });
       });
     })();
