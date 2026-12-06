@@ -116,8 +116,7 @@
       function getAudioContext() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
-        if (!audioContext) audioContext = new AudioCtx();
-        if (audioContext.state === 'suspended') audioContext.resume();
+        if (!audioContext || audioContext.state === 'closed') audioContext = new AudioCtx();
         return audioContext;
       }
       function tone(ctx, frequency, endFrequency, start, duration, volume, type) {
@@ -132,27 +131,37 @@
         oscillator.connect(gain);
         gain.connect(ctx.destination);
         oscillator.start(start);
-        oscillator.stop(start + duration + 0.015);
+        oscillator.stop(start + duration + 0.02);
       }
       function playUISound(kind) {
         if (!soundEnabled) return;
         const ctx = getAudioContext();
         if (!ctx) return;
-        const now = ctx.currentTime + 0.005;
-        if (kind === 'battle') {
-          tone(ctx, 260, 390, now, .16, .12, 'triangle');
-          tone(ctx, 390, 620, now + .075, .2, .095, 'sine');
-          tone(ctx, 130, 95, now, .22, .055, 'sine');
-        } else if (kind === 'select') {
-          tone(ctx, 520, 760, now, .09, .075, 'sine');
-          tone(ctx, 780, 980, now + .065, .11, .055, 'triangle');
-        } else if (kind === 'menu') {
-          tone(ctx, 430, 610, now, .075, .055, 'sine');
-          tone(ctx, 610, 470, now + .045, .09, .035, 'sine');
-        } else if (kind === 'close') {
-          tone(ctx, 520, 310, now, .12, .06, 'sine');
+        // Tunggu AudioContext benar-benar aktif. Ini penting pada Chrome Android/WebView
+        // yang menahan audio sampai ada interaksi langsung dari pengguna.
+        const play = () => {
+          if (!soundEnabled || ctx.state !== 'running') return;
+          const now = ctx.currentTime + 0.01;
+          if (kind === 'battle') {
+            tone(ctx, 260, 390, now, .16, .15, 'triangle');
+            tone(ctx, 390, 620, now + .075, .2, .12, 'sine');
+            tone(ctx, 130, 95, now, .22, .07, 'sine');
+          } else if (kind === 'select') {
+            tone(ctx, 520, 760, now, .09, .09, 'sine');
+            tone(ctx, 780, 980, now + .065, .11, .07, 'triangle');
+          } else if (kind === 'menu') {
+            tone(ctx, 430, 610, now, .075, .07, 'sine');
+            tone(ctx, 610, 470, now + .045, .09, .05, 'sine');
+          } else if (kind === 'close') {
+            tone(ctx, 520, 310, now, .12, .075, 'sine');
+          } else {
+            tone(ctx, 680, 470, now, .065, .065, 'triangle');
+          }
+        };
+        if (ctx.state === 'running') {
+          play();
         } else {
-          tone(ctx, 680, 470, now, .055, .045, 'triangle');
+          ctx.resume().then(play).catch(() => {});
         }
       }
       updateSoundButton();
