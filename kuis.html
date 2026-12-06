@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis Pintar - Miftahul Ulum</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#edf3ef;color:#173b30;
+ font-family:Arial,sans-serif;
+ display:flex;justify-content:center;min-height:100vh;
+}
+.app{width:100%;max-width:520px;padding:20px}
+.top{
+ background:#123d32;color:white;padding:20px;
+ border-radius:18px;margin-bottom:18px;
+}
+.top h2{margin:0 0 6px}
+.panel{
+ background:white;padding:22px;border-radius:20px;
+ box-shadow:0 5px 20px #0000000b;
+}
+.info{display:flex;justify-content:space-between;font-weight:bold}
+.bar{height:9px;background:#e5ece7;border-radius:20px;margin:16px 0}
+.fill{height:100%;width:100%;background:#d4a83f;border-radius:20px;transition:width .3s}
+.question{font-size:21px;line-height:1.4;margin:25px 0}
+.answers{display:grid;gap:12px}
+.answer{
+ padding:15px;border:2px solid #e3eae5;
+ border-radius:13px;background:white;text-align:left;
+ font-size:16px;color:#173b30;cursor:pointer;
+}
+.answer:disabled{cursor:default;opacity:1}
+.correct{background:#d8f4df;border-color:#26964e}
+.wrong{background:#ffe0df;border-color:#d54a43}
+button.next{
+ width:100%;padding:16px;border:0;border-radius:13px;
+ background:#123d32;color:white;font-size:16px;
+ font-weight:bold;margin-top:20px;cursor:pointer
+}
+.hidden{display:none}
+#result{text-align:center;padding:25px 10px}
+.score{font-size:52px;font-weight:bold;color:#bd922c}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top">
+  <h2>🧠 KUIS PINTAR</h2>
+  <div>Miftahul Ulum EduGame</div>
+ </div>
+ <div class="panel" id="game">
+  <div class="info">
+   <span id="number">Soal 1/10</span>
+   <span>⏱️ <span id="time">15</span> detik</span>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <button class="next hidden" id="next" onclick="nextQuestion()">Soal Berikutnya →</button>
+ </div>
+ <div class="panel hidden" id="result">
+  <div style="font-size:60px">🏆</div>
+  <h2>Permainan Selesai!</h2>
+  <div class="score" id="score">0</div>
+  <p id="message"></p>
+  <button class="next" onclick="location.reload()">Main Lagi</button>
+  <button class="next" onclick="location.href='index.html'">Kembali ke Beranda</button>
+ </div>
+</div>
+<script>
+const questions=[
+ {q:"Kitab suci umat Islam adalah ...",a:["Injil","Al-Qur'an","Taurat","Zabur"],c:1},
+ {q:"Rukun Islam berjumlah ...",a:["3","4","5","6"],c:2},
+ {q:"Salat Subuh terdiri dari ... rakaat",a:["2","3","4","5"],c:0},
+ {q:"Nabi terakhir umat Islam adalah ...",a:["Nabi Musa","Nabi Isa","Nabi Ibrahim","Nabi Muhammad"],c:3},
+ {q:"Puasa wajib dilaksanakan pada bulan ...",a:["Syawal","Ramadan","Rajab","Muharam"],c:1},
+ {q:"Bahasa Al-Qur'an adalah ...",a:["Persia","Arab","Inggris","Indonesia"],c:1},
+ {q:"Rukun Iman berjumlah ...",a:["4","5","6","7"],c:2},
+ {q:"Salat Magrib terdiri dari ... rakaat",a:["2","3","4","5"],c:1},
+ {q:"Malaikat yang menyampaikan wahyu adalah ...",a:["Mikail","Israfil","Jibril","Izrail"],c:2},
+ {q:"Kiblat umat Islam adalah ...",a:["Masjid Nabawi","Ka'bah","Masjid Aqsa","Gua Hira"],c:1}
+];
+let index=0,score=0,time=15,locked=false,timer;
+const $=id=>document.getElementById(id);
+function sound(ok){
+ try{
+  const ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);
+  o.frequency.value=ok?850:220;
+  g.gain.value=.08;o.start();o.stop(ctx.currentTime+.18);
+ }catch(e){}
+}
+function load(){
+ locked=false;time=15;
+ $("number").textContent=`Soal ${index+1}/${questions.length}`;
+ $("time").textContent=time;
+ $("fill").style.width="100%";
+ $("question").textContent=questions[index].q;
+ $("answers").innerHTML="";
+ $("next").classList.add("hidden");
+ questions[index].a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+a;
+  b.onclick=()=>choose(i);
+  $("answers").appendChild(b);
+ });
+ clearInterval(timer);
+ timer=setInterval(()=>{
+  time--;$("time").textContent=time;
+  $("fill").style.width=(time/15*100)+"%";
+  if(time<=0)choose(-1);
+ },1000);
+}
+function choose(i){
+ if(locked)return;
+ locked=true;clearInterval(timer);
+ const q=questions[index];
+ const buttons=$("answers").children;
+ [...buttons].forEach((b,n)=>{
+  b.disabled=true;
+  if(n===q.c)b.classList.add("correct");
+  else if(n===i)b.classList.add("wrong");
+ });
+ if(i===q.c){score+=10;sound(true)}
+ else sound(false);
+ $("next").classList.remove("hidden");
+ $("next").textContent=index===questions.length-1?"Lihat Hasil 🏆":"Soal Berikutnya →";
+}
+function nextQuestion(){
+ index++;
+ if(index>=questions.length){
+  clearInterval(timer);
+  $("game").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  $("score").textContent=score;
+  $("message").textContent=score>=70?"Luar biasa! Kamu hebat! 🌟":score>=50?"Bagus! Terus belajar!":"Jangan menyerah, ayo coba lagi!";
+ }else load();
+}
+load();
+</script>
+</body>
+</html>
