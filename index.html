@@ -1,106 +1,202 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123d32">
-  <title>Miftahul Ulum EduGame</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061711">
+  <meta name="description" content="SHIFIR B Battle Studio - Arena kompetisi ilmu">
+  <title>SHIFIR B BATTLE STUDIO</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f1f5f2;
-      color: #17382f;
+    :root{
+      --bg:#061711;--panel:#0a241b;--panel2:#0d3023;--green:#0b3d2e;
+      --green2:#14543d;--gold:#c9a961;--gold2:#ead8a8;--cream:#f5f1e8;
+      --white:#fff;--muted:#a8b8ae;--line:rgba(234,216,168,.18);
+      --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+      --shadow:0 18px 50px rgba(0,0,0,.32)
     }
-    header {
-      background: #123d32;
-      color: white;
-      padding: 24px 20px;
-      border-radius: 0 0 24px 24px;
-    }
-    header h1 { margin: 0; font-size: 23px; }
-    header p { margin-bottom: 0; color: #d4e9df; }
-    main { padding: 20px; max-width: 650px; margin: auto; }
-    .welcome {
-      background: white;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 15px #0000000a;
-    }
-    .welcome h2 { margin-top: 0; }
-    .games {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px;
-    }
-    .game {
-      background: white;
-      border: 0;
-      border-radius: 17px;
-      padding: 22px 12px;
-      text-align: left;
-      color: #17382f;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 12px #0000000a;
-    }
-    .game span {
-      display: block;
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-    .game:active { transform: scale(.97); }
-    .notice {
-      margin-top: 20px;
-      padding: 16px;
-      background: #e0eee6;
-      border-radius: 15px;
-    }
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% -15%,#174632 0%,#0a281d 38%,var(--bg) 75%);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    button{font:inherit;-webkit-tap-highlight-color:transparent}
+    button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .app{width:min(100%,980px);margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(84px + var(--safe-bottom))}
+    .topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(13px + var(--safe-top)) 16px 13px;border-bottom:1px solid rgba(234,216,168,.12);background:rgba(4,19,13,.76);backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border:1px solid rgba(234,216,168,.72);border-radius:13px;background:linear-gradient(145deg,#1a5039,#082218);color:var(--gold2);font-size:13px;font-weight:1000;letter-spacing:-.06em;box-shadow:0 0 24px rgba(201,169,97,.13),inset 0 0 14px rgba(201,169,97,.1)}
+    .brand-copy{min-width:0}.brand-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;letter-spacing:.13em}.brand-copy small{display:block;margin-top:4px;color:#a9c1b2;font-size:8px;letter-spacing:.19em}
+    .top-actions{display:flex;align-items:center;gap:8px}.xp-chip,.level-chip{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.045);font-size:9px;font-weight:900;white-space:nowrap}.xp-chip b{color:var(--gold2)}.level-chip{color:var(--gold2)}
+    main{padding:0 13px}
+    .welcome{position:relative;overflow:hidden;padding:25px 8px 20px;text-align:center}
+    .welcome:before{content:"";position:absolute;left:50%;top:-80px;width:280px;height:220px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(201,169,97,.16),transparent 68%);pointer-events:none}
+    .eyebrow{position:relative;color:var(--gold2);font-size:8px;font-weight:1000;letter-spacing:.28em}
+    .welcome h1{position:relative;margin:9px 0 8px;font-size:clamp(25px,7vw,42px);line-height:1.03;letter-spacing:-.045em;text-shadow:0 4px 25px rgba(201,169,97,.15)}
+    .welcome h1 span{display:block;color:var(--gold2)}
+    .welcome p{position:relative;margin:0;color:#c0d0c5;font-size:11px;line-height:1.6}
+    .stage-wrap{position:relative;margin:0 auto 19px;padding:12px 9px 14px;overflow:hidden;border:1px solid rgba(201,169,97,.36);border-radius:20px;background:linear-gradient(180deg,rgba(13,48,35,.98),rgba(5,23,16,.98));box-shadow:var(--shadow)}
+    .stage-wrap:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(201,169,97,.13),transparent 45%),linear-gradient(90deg,transparent,rgba(255,255,255,.025),transparent);pointer-events:none}
+    .stage-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 3px 10px}.stage-label{font-size:9px;font-weight:1000;letter-spacing:.17em;color:var(--gold2)}.live-label{display:flex;align-items:center;gap:6px;color:#c8d9cd;font-size:8px;font-weight:900;letter-spacing:.12em}.live-label i{width:6px;height:6px;border-radius:50%;background:#c9a961;box-shadow:0 0 0 4px rgba(201,169,97,.12)}
+    .stage-screen{position:relative;isolation:isolate;display:flex;min-height:112px;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:18px 10px;border:1px solid rgba(234,216,168,.58);border-radius:13px;background:radial-gradient(ellipse at 50% 110%,rgba(201,169,97,.24),transparent 55%),linear-gradient(145deg,#061a13,#10422e 54%,#061a13);box-shadow:inset 0 0 35px rgba(0,0,0,.5),0 0 24px rgba(201,169,97,.12)}
+    .stage-screen:before,.stage-screen:after{content:"";position:absolute;z-index:-1;top:-40px;width:90px;height:180px;opacity:.45;filter:blur(13px);background:linear-gradient(180deg,rgba(234,216,168,.38),transparent)}.stage-screen:before{left:12%;transform:rotate(22deg)}.stage-screen:after{right:12%;transform:rotate(-22deg)}
+    .screen-kicker{color:#d7c18d;font-size:7px;font-weight:900;letter-spacing:.32em}.screen-title{margin:6px 0 3px;color:#fff7e5;font-size:clamp(21px,6vw,31px);font-weight:1000;letter-spacing:.1em;text-shadow:0 0 20px rgba(201,169,97,.42)}.screen-sub{color:#b9cabe;font-size:8px;letter-spacing:.18em}
+    .light-beams{position:absolute;top:0;left:0;right:0;height:18px;display:flex;justify-content:space-around;pointer-events:none}.light-beams i{display:block;width:2px;height:75px;transform-origin:top;background:linear-gradient(rgba(234,216,168,.5),transparent);opacity:.4}
+    .podium-floor{position:relative;margin:0 -1px;padding:13px 3px 9px;background:linear-gradient(180deg,rgba(201,169,97,.04),rgba(201,169,97,.12));clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+    .podiums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:end}
+    .podium{position:relative;min-width:0;min-height:94px;padding:8px 3px 7px;border:1px solid rgba(234,216,168,.22);border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,rgba(25,73,52,.95),rgba(7,29,20,.98));text-align:center;box-shadow:inset 0 0 15px rgba(201,169,97,.045)}
+    .podium:nth-child(3){min-height:108px;border-color:rgba(201,169,97,.65);box-shadow:0 0 17px rgba(201,169,97,.12),inset 0 0 20px rgba(201,169,97,.08)}
+    .podium-number{display:block;color:#d7c18d;font-size:7px;font-weight:1000;letter-spacing:.13em}.podium-avatar{display:grid;place-items:center;width:28px;height:28px;margin:7px auto 5px;border:1px dashed rgba(234,216,168,.48);border-radius:50%;color:#c5d2c9;font-size:14px;background:rgba(255,255,255,.035)}.podium strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e5e8df;font-size:7px}.podium small{display:block;margin-top:4px;color:#9daf9f;font-size:6px;line-height:1.2}.podium-base{height:4px;margin:7px -3px -7px;background:linear-gradient(90deg,transparent,#c9a961,transparent);opacity:.65}
+    .stage-caption{margin:9px 2px 0;color:#9fb4a6;text-align:center;font-size:8px;line-height:1.45}
+    .player-card{display:flex;align-items:center;gap:11px;margin:0 0 18px;padding:12px;border:1px solid rgba(201,169,97,.3);border-radius:15px;background:linear-gradient(110deg,#f7f2e6,#fff);color:#18392d;box-shadow:0 10px 25px rgba(0,0,0,.16)}
+    .player-avatar{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border:3px solid #fff;border-radius:15px;background:linear-gradient(145deg,#ead8a8,#bd9849);color:#17382b;font-size:21px;box-shadow:0 0 0 1px rgba(145,112,49,.3)}
+    .player-info{flex:1;min-width:0}.player-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.player-info small{display:block;margin-top:4px;color:#78867d;font-size:8px}.profile-state{padding:6px 8px;border-radius:8px;background:#e9eee8;color:#617366;font-size:7px;font-weight:900;white-space:nowrap}
+    .player-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-left:auto}.player-stats div{text-align:center;min-width:39px}.player-stats b{display:block;color:#164832;font-size:14px}.player-stats span{display:block;margin-top:2px;color:#829087;font-size:6px;font-weight:900;letter-spacing:.08em}
+    .battle-cta{position:relative;overflow:hidden;margin:0 0 21px;padding:17px;border:1px solid rgba(234,216,168,.55);border-radius:17px;background:radial-gradient(circle at 100% 0,rgba(201,169,97,.2),transparent 38%),linear-gradient(115deg,#0d3b2a,#071d15);box-shadow:0 13px 30px rgba(0,0,0,.22)}
+    .battle-cta:after{content:"⚔";position:absolute;right:14px;top:3px;color:rgba(234,216,168,.09);font-size:86px;line-height:1;pointer-events:none}.cta-kicker{position:relative;color:var(--gold2);font-size:8px;font-weight:1000;letter-spacing:.19em}.battle-cta h2{position:relative;margin:6px 0 4px;font-size:20px;letter-spacing:.01em}.battle-cta p{position:relative;margin:0 0 13px;color:#c0d0c5;font-size:9px}.search-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:49px;border:1px solid #f0d99f;border-radius:11px;background:linear-gradient(180deg,#f0d99f,#c9a961 72%,#b18d45);color:#142d20;font-size:12px;font-weight:1000;letter-spacing:.1em;box-shadow:0 4px 0 #8b6c32,0 9px 18px rgba(0,0,0,.2);cursor:pointer}.search-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8b6c32}.search-note{position:relative;margin-top:10px;color:#b8c9be;text-align:center;font-size:8px;letter-spacing:.04em}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:8px;margin:0 2px 10px}.section-head h2{margin:0;font-size:14px;letter-spacing:-.02em}.section-head small{color:#94aa9a;font-size:8px}
+    .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mode{display:flex;align-items:center;gap:10px;min-height:73px;padding:11px 10px;border:1px solid rgba(234,216,168,.16);border-radius:13px;background:linear-gradient(145deg,#103626,#092219);color:var(--cream);text-align:left;cursor:pointer;box-shadow:0 7px 18px rgba(0,0,0,.12)}.mode:active{transform:scale(.985)}.mode-icon{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border:1px solid rgba(201,169,97,.3);border-radius:11px;background:rgba(201,169,97,.1);color:var(--gold2);font-size:18px}.mode-copy{min-width:0}.mode strong{display:block;font-size:9px;line-height:1.25;letter-spacing:.025em}.mode small{display:block;margin-top:4px;color:#9eb3a5;font-size:7px;line-height:1.35}
+    .champion-strip{display:flex;align-items:center;gap:11px;margin-top:17px;padding:13px;border:1px solid rgba(201,169,97,.2);border-radius:13px;background:rgba(255,255,255,.035)}.champion-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(201,169,97,.12);color:var(--gold2);font-size:18px}.champion-strip strong{display:block;font-size:10px}.champion-strip small{display:block;margin-top:3px;color:#9db0a3;font-size:8px}
+    .footer{padding:17px 0 0;color:#71897a;text-align:center;font-size:7px;letter-spacing:.14em}
+    .bottom-nav{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:min(100%,980px);padding:7px 10px calc(7px + var(--safe-bottom));border-top:1px solid rgba(201,169,97,.2);background:rgba(4,18,12,.96);box-shadow:0 -8px 24px rgba(0,0,0,.28);backdrop-filter:blur(14px)}.nav-item{display:flex;min-width:0;min-height:47px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#80978a;font-size:8px;font-weight:900;cursor:pointer}.nav-item .ico{font-size:17px;line-height:1}.nav-item.active{color:var(--gold2)}
+    .backdrop{position:fixed;z-index:40;inset:0;display:none;align-items:flex-end;justify-content:center;padding:15px;background:rgba(0,0,0,.7);backdrop-filter:blur(5px)}.backdrop.open{display:flex}.modal{width:min(100%,520px);max-height:85vh;overflow:auto;padding:18px;border:1px solid rgba(201,169,97,.45);border-radius:19px;background:linear-gradient(160deg,#103727,#061711);box-shadow:0 25px 80px rgba(0,0,0,.55)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.modal-head h2{margin:0;color:var(--gold2);font-size:16px}.close{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer}.modal p{color:#bdcfc3;font-size:10px;line-height:1.6}.notice-box{padding:11px;border:1px solid rgba(201,169,97,.25);border-radius:11px;background:rgba(201,169,97,.08);color:#e3d5b3;font-size:9px;line-height:1.5}.modal-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:13px 0}.modal-slot{padding:9px 2px;border:1px dashed rgba(234,216,168,.25);border-radius:9px;text-align:center;color:#c4d0c7}.modal-slot b{display:block;font-size:7px}.modal-slot span{display:block;margin:5px 0;font-size:16px}.modal-slot small{font-size:6px;color:#91a799}.modal-action{width:100%;min-height:43px;margin-top:13px;border:1px solid rgba(234,216,168,.25);border-radius:10px;background:rgba(255,255,255,.07);color:#b7c7bc;font-size:9px;font-weight:900;letter-spacing:.08em}
+    .toast{position:fixed;z-index:60;left:50%;bottom:calc(78px + var(--safe-bottom));width:max-content;max-width:calc(100% - 30px);padding:10px 13px;transform:translate(-50%,12px);border:1px solid rgba(234,216,168,.28);border-radius:10px;background:#102f22;color:#f4e8c8;text-align:center;font-size:10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{transform:translate(-50%,0);opacity:1}
+    @media(min-width:700px){main{padding:0 24px}.welcome{padding-top:31px}.stage-wrap{padding:17px 18px 18px}.stage-screen{min-height:150px}.podium{min-height:120px;padding-top:12px}.podium:nth-child(3){min-height:137px}.podium-avatar{width:37px;height:37px;font-size:17px}.podium strong{font-size:9px}.podium small{font-size:8px}.modes{grid-template-columns:repeat(5,minmax(0,1fr))}.mode{align-items:flex-start;flex-direction:column;min-height:112px;padding:13px}.mode-icon{width:42px;height:42px}.mode strong{font-size:10px}.mode small{font-size:8px}.battle-cta{padding:20px}.player-card{padding:14px 17px}}
+    @media(max-width:360px){.topbar{padding-left:11px;padding-right:11px}.brand-copy strong{font-size:9px}.brand-mark{width:37px;height:37px;flex-basis:37px}.xp-chip,.level-chip{padding:7px 8px;font-size:8px}.player-stats div{min-width:32px}.player-stats b{font-size:12px}.player-avatar{width:42px;height:42px;flex-basis:42px}.podium{min-height:88px}.podium:nth-child(3){min-height:99px}}
+    @media(prefers-reduced-motion:no-preference){.stage-screen{animation:screenGlow 5s ease-in-out infinite alternate}.brand-mark{animation:brandGlow 4s ease-in-out infinite alternate}@keyframes screenGlow{from{box-shadow:inset 0 0 35px rgba(0,0,0,.5),0 0 14px rgba(201,169,97,.08)}to{box-shadow:inset 0 0 35px rgba(0,0,0,.5),0 0 28px rgba(201,169,97,.2)}}@keyframes brandGlow{from{box-shadow:0 0 12px rgba(201,169,97,.08)}to{box-shadow:0 0 24px rgba(201,169,97,.22)}}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>MIFTAHUL ULUM</h1>
-    <p>EDU GAME • Belajar sambil bermain</p>
-  </header>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-label="Logo SHIFIR B">SB</div>
+        <div class="brand-copy"><strong>SHIFIR B BATTLE STUDIO</strong><small>INTELLIGENCE COMPETITION ARENA</small></div>
+      </div>
+      <div class="top-actions">
+        <div class="xp-chip">✦ <b>-- XP</b></div>
+        <div class="level-chip">LV --</div>
+      </div>
+    </header>
 
-  <main>
-    <section class="welcome">
-      <h2>Assalamu'alaikum! 👋</h2>
-      <p>Selamat datang di dunia permainan edukasi Miftahul Ulum.</p>
-      <strong>⭐ 0 XP &nbsp; 🏆 Level 1</strong>
+    <main>
+      <section class="welcome">
+        <div class="eyebrow">THE STUDIO IS NOW OPEN</div>
+        <h1>SELAMAT DATANG <span>DI STUDIO SHIFIR!</span></h1>
+        <p>Studio sudah dibuka. Saatnya buktikan kemampuanmu!</p>
+      </section>
+
+      <section class="stage-wrap" aria-label="Panggung utama Battle Studio">
+        <div class="stage-head"><span class="stage-label">PANGGUNG UTAMA</span><span class="live-label"><i></i> STUDIO STANDBY</span></div>
+        <div class="stage-screen">
+          <div class="light-beams"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="screen-kicker">MIFTAHUL ULUM PRESENTS</div>
+          <div class="screen-title">BATTLE STUDIO</div>
+          <div class="screen-sub">THINK FAST · ANSWER SMART · BE THE CHAMPION</div>
+        </div>
+        <div class="podium-floor">
+          <div class="podiums">
+            <div class="podium"><span class="podium-number">PODIUM 01</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
+            <div class="podium"><span class="podium-number">PODIUM 02</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
+            <div class="podium"><span class="podium-number">PODIUM 03</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
+            <div class="podium"><span class="podium-number">PODIUM 04</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
+            <div class="podium"><span class="podium-number">PODIUM 05</span><div class="podium-avatar">＋</div><strong>SLOT KOSONG</strong><small>MENUNGGU</small><div class="podium-base"></div></div>
+          </div>
+        </div>
+        <p class="stage-caption">Lima podium kompetisi · Peserta akan ditampilkan setelah sistem pertandingan terhubung</p>
+      </section>
+
+      <section class="player-card" aria-label="Profil pemain">
+        <div class="player-avatar">♟</div>
+        <div class="player-info"><strong>PROFIL PEMAIN</strong><small>Data nama, ID murid, avatar, XP dan level menunggu koneksi akun</small></div>
+        <span class="profile-state">BELUM TERHUBUNG</span>
+        <div class="player-stats"><div><b>--</b><span>BATTLE</span></div><div><b>--</b><span>BENAR</span></div><div><b>--</b><span>STREAK</span></div></div>
+      </section>
+
+      <section class="battle-cta">
+        <div class="cta-kicker">MODE KOMPETISI UTAMA</div>
+        <h2>SIAP MEMASUKI ARENA?</h2>
+        <p>Temukan lawan dan buktikan siapa yang paling tangkas menjawab.</p>
+        <button class="search-btn" id="openMatchmaking" type="button">⚔ &nbsp; CARI LAWAN</button>
+        <div class="search-note">MATCHMAKING OTOMATIS · 2–5 MURID</div>
+      </section>
+
+      <div class="section-head"><h2>PILIH MODE PERMAINAN</h2><small>SELECT YOUR BATTLE</small></div>
+      <section class="modes" aria-label="Mode permainan">
+        <button class="mode" type="button" data-mode="BATTLE CLASS"><span class="mode-icon">⚔</span><span class="mode-copy"><strong>BATTLE CLASS</strong><small>Kompetisi utama 2–5 pemain</small></span></button>
+        <button class="mode" type="button" data-mode="TANTANGAN HARIAN"><span class="mode-icon">🎯</span><span class="mode-copy"><strong>TANTANGAN HARIAN</strong><small>Misi ilmu setiap hari</small></span></button>
+        <button class="mode" type="button" data-mode="MARATHON ILMU"><span class="mode-icon">♜</span><span class="mode-copy"><strong>MARATHON ILMU</strong><small>Uji konsistensi dan ketahanan</small></span></button>
+        <button class="mode" type="button" data-mode="DUEL ILMU"><span class="mode-icon">⚡</span><span class="mode-copy"><strong>DUEL ILMU</strong><small>Tantangan satu lawan satu</small></span></button>
+        <button class="mode" type="button" data-mode="HALL OF CHAMPIONS"><span class="mode-icon">♛</span><span class="mode-copy"><strong>HALL OF CHAMPIONS</strong><small>Galeri para juara SHIFIR</small></span></button>
+      </section>
+
+      <section class="champion-strip"><div class="champion-icon">♛</div><div><strong>HALL OF CHAMPIONS</strong><small>Peringkat dan prestasi akan tampil setelah data pemain tersambung.</small></div></section>
+      <div class="footer">SHIFIR B BATTLE CLASS · BELAJAR · BERTANDING · BERPRESTASI</div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-item active" type="button" data-nav="Markas"><span class="ico">⌂</span><span>MARKAS</span></button>
+    <button class="nav-item" type="button" data-nav="Arena"><span class="ico">⚔</span><span>ARENA</span></button>
+    <button class="nav-item" type="button" data-nav="Peringkat"><span class="ico">♛</span><span>PERINGKAT</span></button>
+    <button class="nav-item" type="button" data-nav="Profil"><span class="ico">◎</span><span>PROFIL</span></button>
+  </nav>
+
+  <div class="backdrop" id="matchModal" role="dialog" aria-modal="true" aria-labelledby="matchTitle">
+    <section class="modal">
+      <div class="modal-head"><h2 id="matchTitle">BATTLE CLASS MATCHMAKING</h2><button class="close" id="closeMatchmaking" type="button" aria-label="Tutup">×</button></div>
+      <p>Mode Battle Class dirancang untuk mempertemukan 2–5 murid. Lima peserta terkumpul: pertandingan dimulai. Jika 30 detik berakhir dengan minimal dua peserta, pertandingan dapat dimulai.</p>
+      <div class="notice-box"><b>STATUS: BELUM TERHUBUNG KE SERVER</b><br>Ini baru pratinjau lobby. Belum ada antrean, pencarian lawan, atau pertandingan multiplayer yang dijalankan.</div>
+      <div class="modal-slots">
+        <div class="modal-slot"><b>SLOT 01</b><span>＋</span><small>KOSONG</small></div>
+        <div class="modal-slot"><b>SLOT 02</b><span>＋</span><small>KOSONG</small></div>
+        <div class="modal-slot"><b>SLOT 03</b><span>＋</span><small>KOSONG</small></div>
+        <div class="modal-slot"><b>SLOT 04</b><span>＋</span><small>KOSONG</small></div>
+        <div class="modal-slot"><b>SLOT 05</b><span>＋</span><small>KOSONG</small></div>
+      </div>
+      <button class="modal-action" type="button" disabled>MENUNGGU INTEGRASI SUPABASE</button>
     </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <h3>Pilih Permainan</h3>
-    <section class="games">
-      <button class="game" onclick="alert('Petualangan segera hadir!')">
-        <span>🗺️</span>Petualangan
-      </button>
-      <button class="game" onclick="location.href='kuis.html'">
-        <span>🧠</span>Kuis Pintar
-      </button>
-      <button class="game" onclick="alert('Tantangan segera hadir!')">
-        <span>🧩</span>Tantangan Otak
-      </button>
-      <button class="game" onclick="alert('Misi segera hadir!')">
-        <span>🎯</span>Misi Harian
-      </button>
-      <button class="game" onclick="alert('Ranking segera hadir!')">
-        <span>🏆</span>Ranking
-      </button>
-      <button class="game" onclick="alert('Profil segera hadir!')">
-        <span>👤</span>Profil Saya
-      </button>
-    </section>
-
-    <div class="notice">
-      <strong>📚 Semangat Belajar!</strong>
-      <p>Setiap permainan adalah kesempatan untuk menambah ilmu.</p>
-    </div>
-  </main>
+  <script>
+    (() => {
+      'use strict';
+      const modal = document.getElementById('matchModal');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+      function openMatchmaking() {
+        modal.classList.add('open');
+        document.getElementById('closeMatchmaking').focus();
+      }
+      function closeMatchmaking() {
+        modal.classList.remove('open');
+        document.getElementById('openMatchmaking').focus();
+      }
+      document.getElementById('openMatchmaking').addEventListener('click', openMatchmaking);
+      document.getElementById('closeMatchmaking').addEventListener('click', closeMatchmaking);
+      modal.addEventListener('click', event => { if (event.target === modal) closeMatchmaking(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.classList.contains('open')) closeMatchmaking();
+      });
+      document.querySelectorAll('[data-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+          const mode = button.dataset.mode;
+          if (mode === 'BATTLE CLASS') openMatchmaking();
+          else showToast(mode + ' akan diaktifkan pada tahap pengembangan berikutnya.');
+        });
+      });
+      document.querySelectorAll('[data-nav]').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+          button.classList.add('active');
+          showToast(button.dataset.nav + ' akan dihubungkan setelah modul akun dan permainan selesai.');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
