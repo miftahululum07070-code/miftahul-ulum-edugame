@@ -62,6 +62,29 @@
     @media(orientation:landscape) and (max-height:620px){.arena-preview{grid-template-rows:auto minmax(50px,.7fr) minmax(65px,1fr) auto auto;gap:5px;padding:5px 12px}.arena-top h1{font-size:17px}.arena-stage-screen strong{font-size:clamp(18px,4vw,30px)}.arena-podium{gap:4px}.arena-podium span{font-size:20px}.round-card{padding:5px 8px}.arena-note{font-size:6px}}
     @media(max-width:420px) and (orientation:portrait){.arena-preview{grid-template-rows:auto minmax(70px,.7fr) minmax(90px,1fr) auto auto}.arena-podium small{font-size:5px}.arena-podium b{font-size:5px}.arena-rounds{gap:5px}.round-card{padding:7px}.round-card b{font-size:7px}}
     @media(prefers-reduced-motion:no-preference){.stage-screen{animation:glow 5s ease-in-out infinite alternate}.brand-mark{animation:brandGlow 4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:inset 0 0 24px #0008,0 0 25px #c9a96138}}@keyframes brandGlow{to{box-shadow:0 0 23px #c9a96144}}}
+
+    /* POLISH STUDIO: pencahayaan, kedalaman panggung, dan tombol pertandingan */
+    body{background:radial-gradient(ellipse at 50% 4%,#1d6041 0%,#0b2b1e 38%,#04110c 82%);}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.48;background:radial-gradient(ellipse 22% 75% at 8% 0%,#d7b86624,transparent 72%),radial-gradient(ellipse 22% 75% at 92% 0%,#d7b86624,transparent 72%),linear-gradient(180deg,transparent 70%,#0008);}
+    .app{position:relative;isolation:isolate;}
+    .topbar{border-bottom-color:#d8b96a55;background:linear-gradient(90deg,#03100bf2,#0a2a1df0,#03100bf2);box-shadow:0 5px 22px #0005;}
+    .brand-mark{border-radius:12px;background:linear-gradient(145deg,#e6ce8e,#9e7836 55%,#214b35);color:#10271b;border:1px solid #f7e4ad;box-shadow:0 0 0 3px #d8b96a18,0 0 28px #d8b96a55;}
+    .welcome{position:relative;text-shadow:0 4px 22px #0009;}
+    .eyebrow{display:inline-flex;align-self:center;padding:5px 12px;border:1px solid #d9bb7255;border-radius:99px;background:#d5b66c12;}
+    .welcome h1{font-size:clamp(20px,5vw,36px);letter-spacing:.015em;text-shadow:0 0 22px #d7b86655,0 4px 15px #000b;}
+    .stage-wrap{border:1px solid #e7c879a8;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#236044 0%,#0b2b1e 42%,#03120c 100%);box-shadow:0 0 0 3px #d5b66c12,0 18px 48px #0009,inset 0 0 35px #d6b96a0b;}
+    .stage-screen{border:1px solid #f0d99f;background:radial-gradient(ellipse at 50% 120%,#e4bd5b55,transparent 55%),linear-gradient(145deg,#07170f,#15553a 52%,#06160e);box-shadow:inset 0 0 28px #000b,0 0 28px #d9b96a38,0 0 0 2px #d9b96a15;}
+    .screen-title{font-size:clamp(22px,6vw,42px);letter-spacing:.13em;text-shadow:0 0 8px #fff8,0 0 28px #e7c879aa;}
+    .podium{background:linear-gradient(180deg,#246344,#0b291c 75%,#06160f);border-color:#d8bd7a77;box-shadow:inset 0 0 18px #e6c87913,0 5px 16px #0005;}
+    .podium:nth-child(3){background:linear-gradient(180deg,#8a713d,#24442f 60%,#0b2117);box-shadow:0 0 24px #e7c87955,inset 0 0 18px #ffe9a322;}
+    .battle-cta{border:1px solid #f0d99f;background:radial-gradient(circle at 100% 0,#e7c87935,transparent 44%),linear-gradient(110deg,#145238,#06180f);box-shadow:0 0 0 2px #d5b66c14,0 10px 28px #0007;}
+    .search-btn{position:relative;overflow:hidden;border:1px solid #fff0bd;border-radius:11px;background:linear-gradient(180deg,#fff0b9 0%,#e4c477 48%,#ad8439 100%);box-shadow:0 0 0 3px #d9b96a22,0 0 24px #d9b96a66,0 6px 16px #0008;letter-spacing:.04em;}
+    .search-btn:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(100deg,transparent,#fff9,transparent);animation:buttonShine 3.8s ease-in-out infinite;}
+    @keyframes buttonShine{0%,65%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+    .bottom-nav{border-top:1px solid #d9b96a44;background:linear-gradient(90deg,#03100bf7,#0b2b1df7,#03100bf7);}
+    .modal{border:1px solid #e4c77e;background:radial-gradient(ellipse at 50% 0%,#20563a,#071b12 68%);box-shadow:0 0 0 3px #d8b96a1c,0 25px 80px #000c;}
+    .sound-toggle{border-color:#d9b96a77;background:#d9b96a18;box-shadow:0 0 14px #d9b96a18;}
+    @media(prefers-reduced-motion:reduce){.search-btn:before{animation:none}}
   </style>
 </head>
 <body>
@@ -189,58 +212,67 @@
           ctx.resume().then(play).catch(() => {});
         }
       }
-      // Musik arena orisinal bernuansa cinematic game. Dimulai hanya setelah pemain
-      // menyentuh menu ARENA, sesuai kebijakan autoplay browser.
-      let arenaMusicNodes = [];
-      let arenaMusicTimer = null;
-      let arenaMusicStep = 0;
-      function stopArenaMusic() {
-        if (arenaMusicTimer) { clearInterval(arenaMusicTimer); arenaMusicTimer = null; }
-        arenaMusicNodes.forEach(node => { try { node.stop(); } catch (_) {} });
-        arenaMusicNodes = [];
-      }
-      function playArenaNote(ctx, frequency, when, duration, volume) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+      // Musik latar orisinal bergaya game-show elektronik. Browser hanya
+      // mengizinkan audio dimulai setelah interaksi pertama pengguna.
+      let musicTimer = null;
+      let musicStep = 0;
+      let musicMode = 'lobby';
+      const musicNotes = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,987.77,880,783.99,659.25,587.33,493.88];
+      function playMusicBeat(ctx) {
+        if (!soundEnabled || ctx.state !== 'running') return;
+        const now = ctx.currentTime + .02;
+        const searching = musicMode === 'search';
+        const arena = musicMode === 'arena';
+        const note = musicNotes[musicStep % musicNotes.length];
+        const beat = musicStep % 4 === 0;
+        const lead = ctx.createOscillator(); const leadGain = ctx.createGain();
         const filter = ctx.createBiquadFilter();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(frequency, when);
-        filter.type = 'lowpass'; filter.frequency.value = 1500;
-        gain.gain.setValueAtTime(0.0001, when);
-        gain.gain.linearRampToValueAtTime(volume, when + 0.035);
-        gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
-        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-        osc.start(when); osc.stop(when + duration + 0.03);
+        lead.type = 'sawtooth'; lead.frequency.setValueAtTime(note, now);
+        filter.type = 'lowpass'; filter.frequency.value = searching ? 2200 : 1500;
+        leadGain.gain.setValueAtTime(.0001, now);
+        leadGain.gain.linearRampToValueAtTime(searching ? .035 : .022, now + .025);
+        leadGain.gain.exponentialRampToValueAtTime(.0001, now + (searching ? .23 : .31));
+        lead.connect(filter); filter.connect(leadGain); leadGain.connect(ctx.destination);
+        lead.start(now); lead.stop(now + .34);
+        if (beat) {
+          const bass = ctx.createOscillator(); const bg = ctx.createGain();
+          bass.type = 'triangle'; bass.frequency.setValueAtTime(searching ? 65.4 : 55, now);
+          bass.frequency.exponentialRampToValueAtTime(38, now + .22);
+          bg.gain.setValueAtTime(.0001, now); bg.gain.linearRampToValueAtTime(searching ? .12 : .075, now + .012);
+          bg.gain.exponentialRampToValueAtTime(.0001, now + .25);
+          bass.connect(bg); bg.connect(ctx.destination); bass.start(now); bass.stop(now + .27);
+          // Ketukan perkusi singkat agar nuansa pencarian terasa lebih tegang.
+          const click = ctx.createOscillator(); const cg = ctx.createGain();
+          click.type = 'square'; click.frequency.setValueAtTime(searching ? 1250 : 900, now);
+          cg.gain.setValueAtTime(searching ? .025 : .012, now); cg.gain.exponentialRampToValueAtTime(.0001, now + .045);
+          click.connect(cg); cg.connect(ctx.destination); click.start(now); click.stop(now + .05);
+        }
+        musicStep++;
       }
-      function startArenaMusic() {
-        if (!soundEnabled) return;
-        const ctx = getAudioContext();
-        if (!ctx) return;
+      function startBackgroundMusic() {
+        if (!soundEnabled || musicTimer) return;
+        const ctx = getAudioContext(); if (!ctx) return;
         const begin = () => {
-          if (!soundEnabled || ctx.state !== 'running' || arenaMusicTimer) return;
-          // Pad lembut tiga nada, volume rendah agar sapaan tetap terdengar.
-          [110, 164.81, 220].forEach((hz, index) => {
-            const osc = ctx.createOscillator(); const gain = ctx.createGain();
-            osc.type = index === 0 ? 'sine' : 'triangle'; osc.frequency.value = hz;
-            gain.gain.value = index === 0 ? 0.018 : 0.009;
-            osc.connect(gain); gain.connect(ctx.destination); osc.start();
-            arenaMusicNodes.push(osc);
-          });
-          const notes = [440, 523.25, 659.25, 523.25, 392, 493.88, 587.33, 493.88];
-          arenaMusicTimer = setInterval(() => {
-            if (!soundEnabled || ctx.state !== 'running') return;
-            const note = notes[arenaMusicStep++ % notes.length];
-            playArenaNote(ctx, note, ctx.currentTime + 0.02, 0.48, 0.018);
-          }, 520);
+          if (!soundEnabled || ctx.state !== 'running' || musicTimer) return;
+          playMusicBeat(ctx);
+          musicTimer = setInterval(() => playMusicBeat(ctx), musicMode === 'search' ? 250 : 330);
         };
         if (ctx.state === 'running') begin(); else ctx.resume().then(begin).catch(() => {});
+      }
+      function setMusicMode(mode) {
+        musicMode = mode;
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (soundEnabled) startBackgroundMusic();
+      }
+      function stopBackgroundMusic() {
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
       }
       function speakArenaWelcome() {
         if (!soundEnabled || !('speechSynthesis' in window)) return;
         try {
           window.speechSynthesis.cancel();
           const utterance = new SpeechSynthesisUtterance('Selamat datang di Studio Shifir. Bersiaplah memasuki arena!');
-          utterance.lang = 'id-ID'; utterance.rate = 0.88; utterance.pitch = 0.82; utterance.volume = 1;
+          utterance.lang = 'id-ID'; utterance.rate = 0.9; utterance.pitch = 0.9; utterance.volume = .9;
           const voices = window.speechSynthesis.getVoices();
           const indoVoice = voices.find(voice => /^id(-|_)/i.test(voice.lang));
           if (indoVoice) utterance.voice = indoVoice;
@@ -249,18 +281,20 @@
       }
       function playArenaWelcome() {
         if (!soundEnabled) return;
-        playUISound('battle');
-        startArenaMusic();
-        // Jeda singkat memberi ruang untuk bunyi pembuka sebelum narasi.
+        playUISound('battle'); setMusicMode('arena');
         setTimeout(speakArenaWelcome, 420);
       }
+      // Audio dibuka pada sentuhan/klik pertama, lalu musik lobby langsung berjalan.
+      document.addEventListener('pointerdown', () => {
+        if (soundEnabled) startBackgroundMusic();
+      }, { once: true, capture: true });
       updateSoundButton();
       soundButton.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         try { localStorage.setItem('shifirLobbySound', soundEnabled ? 'on' : 'off'); } catch (_) {}
         updateSoundButton();
         if (soundEnabled) playUISound('select');
-        else { stopArenaMusic(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+        else { stopBackgroundMusic(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
       });
 
       // Satu pengendali untuk semua tombol lobby agar tidak ada suara ganda.
@@ -273,6 +307,7 @@
         else if (button.matches('[data-mode]')) kind = 'select';
         else if (button.matches('[data-nav]')) kind = 'menu';
         playUISound(kind);
+        if (soundEnabled) startBackgroundMusic();
       }, true);
 
       function showToast(message) {
@@ -282,11 +317,13 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
       }
       function openMatchmaking() {
+        setMusicMode('search');
         modal.classList.add('open');
         document.getElementById('closeMatchmaking').focus();
       }
       function closeMatchmaking() {
         modal.classList.remove('open');
+        setMusicMode('lobby');
         document.getElementById('openMatchmaking').focus();
       }
       document.getElementById('closeMatchmaking').addEventListener('click', closeMatchmaking);
@@ -295,7 +332,7 @@
       const arenaPreview = document.getElementById('arenaPreview');
       document.getElementById('backToLobby').addEventListener('click', () => {
         arenaPreview.hidden = true;
-        stopArenaMusic();
+        setMusicMode('lobby');
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       });
       // Tombol ini membuka pratinjau visual saja. Matchmaking nyata menunggu integrasi Supabase.
