@@ -105,6 +105,45 @@
     .modal{border:1px solid #e4c77e;background:radial-gradient(ellipse at 50% 0%,#20563a,#071b12 68%);box-shadow:0 0 0 3px #d8b96a1c,0 25px 80px #000c;}
     .sound-toggle{border-color:#d9b96a77;background:#d9b96a18;box-shadow:0 0 14px #d9b96a18;}
     @media(prefers-reduced-motion:reduce){.search-btn:before{animation:none}}
+  
+
+    /* PERBAIKAN PODIUM: balok panggung 3D yang benar-benar menopang avatar */
+    .arena-preview{grid-template-rows:auto minmax(58px,.52fr) minmax(210px,2.5fr) auto auto;}
+    .arena-stage{min-height:210px;isolation:isolate;background:radial-gradient(ellipse at 50% 75%,#d9b45c35,transparent 58%),linear-gradient(180deg,#0a3021 0%,#061a12 66%,#020a07 100%);}
+    .arena-stage:after{content:"";position:absolute;z-index:0;left:3%;right:3%;bottom:0;height:13%;background:linear-gradient(180deg,#d9bd7022,#020805);border-top:1px solid #e4c77b55;transform:perspective(180px) rotateX(5deg);}
+    .arena-podiums{z-index:2;inset:7% 3% 2%;align-items:stretch;gap:clamp(4px,1.2vw,14px);}
+    .arena-podium{height:100%!important;align-self:stretch;justify-content:flex-end;min-height:0;}
+    .arena-podium:before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:36%;border:1px solid #f8e3a2;border-bottom:5px solid #8f6a2c;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#092719 0%,#1c6544 18%,#0c3926 52%,#1a5b3d 82%,#061b12 100%);box-shadow:inset 0 2px 7px #fff4,inset 0 -9px 14px #0008,0 12px 18px #000b;}
+    .arena-podium:after{content:"";position:absolute;z-index:2;left:-3%;right:-3%;bottom:35%;height:13px;border:1px solid #fff0b8;border-bottom:3px solid #987334;border-radius:4px;background:linear-gradient(180deg,#fff0b9 0%,#d7b45e 38%,#8f6a2d 100%);box-shadow:0 0 15px #f5d78366,0 4px 8px #0009;}
+    .arena-podium:nth-child(3):before{height:42%;background:linear-gradient(90deg,#493313,#c39a43 22%,#78551f 54%,#c39a43 82%,#493313);border-color:#fff0b9;border-bottom-color:#6d4c1b;box-shadow:inset 0 2px 9px #fff8,inset 0 -10px 16px #0009,0 0 25px #f3d17a66,0 12px 18px #000b;}
+    .arena-podium:nth-child(3):after{bottom:41%;background:linear-gradient(180deg,#fff4ca,#f0cf78 40%,#a77c32);box-shadow:0 0 22px #ffe49b99,0 4px 9px #0009;}
+    .avatar-figure{position:absolute!important;z-index:4!important;left:50%;bottom:calc(35% + 7px);transform:translateX(-50%);width:clamp(64px,12vw,138px);height:62%;margin:0!important;filter:drop-shadow(0 12px 8px #000b);}
+    .avatar-figure img{width:100%;height:100%;object-fit:contain;object-position:center bottom;}
+    .arena-podium:nth-child(3) .avatar-figure{bottom:calc(41% + 7px);height:56%;width:clamp(70px,13vw,148px);}
+    .arena-podium-meta{position:absolute!important;z-index:5!important;left:0;right:0;bottom:0;height:34%;min-height:0!important;padding:5px 2px 8px!important;justify-content:center;background:linear-gradient(180deg,#061b12 0%,#03100b 100%);border-left:1px solid #e8ce8a66;border-right:1px solid #e8ce8a66;border-bottom:3px solid #a47b37;border-radius:0 0 4px 4px;}
+    .arena-podium:nth-child(3) .arena-podium-meta{height:40%;background:linear-gradient(180deg,#5b421a,#211708);border-color:#f5dc99;}
+    .arena-podium-meta small{font-size:clamp(6px,.9vw,9px)!important;}
+    .arena-podium-meta b{font-size:clamp(7px,1.1vw,11px)!important;}
+    .arena-podium-meta span{font-size:clamp(12px,2vw,19px)!important;}
+    @media(orientation:landscape) and (max-height:620px){
+      .arena-preview{grid-template-rows:auto minmax(42px,.45fr) minmax(180px,2.5fr) auto auto;gap:4px;}
+      .arena-stage{min-height:180px;}
+      .arena-podiums{inset:5% 3% 2%;}
+      .avatar-figure{height:62%;width:clamp(58px,10vw,112px);}
+      .arena-podium-meta{height:34%;padding:2px!important;}
+      .arena-podium:nth-child(3) .arena-podium-meta{height:40%;}
+    }
+    @media(max-width:600px) and (orientation:portrait){
+      .arena-preview{grid-template-rows:auto minmax(58px,.55fr) minmax(220px,2.3fr) auto auto;}
+      .arena-stage{min-height:220px;}
+      .arena-podiums{inset:7% 2% 2%;gap:3px;}
+      .avatar-figure{width:clamp(50px,15vw,88px);height:59%;bottom:calc(35% + 7px);}
+      .arena-podium:nth-child(3) .avatar-figure{width:clamp(55px,16vw,94px);height:54%;bottom:calc(41% + 7px);}
+      .arena-podium-meta{height:34%;padding:3px 1px 5px!important;}
+      .arena-podium:nth-child(3) .arena-podium-meta{height:40%;}
+      .arena-podium-meta small{font-size:5px!important;}.arena-podium-meta b{font-size:5px!important;}.arena-podium-meta span{font-size:10px!important;}
+    }
+
   </style>
 </head>
 <body>
