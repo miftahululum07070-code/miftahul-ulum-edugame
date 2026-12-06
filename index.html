@@ -21,7 +21,7 @@
     .app{width:100%;max-width:1180px;height:100vh;height:100dvh;height:100svh;margin:0 auto;padding:var(--safe-top) 0 var(--safe-bottom);display:grid;grid-template-rows:clamp(48px,7.5vh,66px) minmax(0,1fr) clamp(48px,7.5vh,62px);overflow:hidden}
     .topbar{min-height:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px clamp(10px,2.5vw,24px);border-bottom:1px solid rgba(234,216,168,.14);background:rgba(4,19,13,.78);backdrop-filter:blur(12px)}
     .brand{display:flex;align-items:center;gap:9px;min-width:0}.brand-mark{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid #c9a961;border-radius:11px;background:linear-gradient(145deg,#1a5039,#082218);color:var(--gold2);font-size:12px;font-weight:1000;box-shadow:0 0 18px #c9a96124}.brand-copy{min-width:0}.brand-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,1.6vw,12px);letter-spacing:.12em}.brand-copy small{display:block;margin-top:3px;color:#a9c1b2;font-size:7px;letter-spacing:.15em}
-    .top-actions{display:flex;align-items:center;gap:6px}.xp-chip,.level-chip{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#ffffff0a;font-size:9px;font-weight:900;white-space:nowrap}.xp-chip b,.level-chip{color:var(--gold2)}
+    .top-actions{display:flex;align-items:center;gap:6px}.sound-toggle{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:#ffffff0a;color:var(--gold2);font-size:15px}.sound-toggle[aria-pressed="false"]{color:#819187;opacity:.8}.xp-chip,.level-chip{padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#ffffff0a;font-size:9px;font-weight:900;white-space:nowrap}.xp-chip b,.level-chip{color:var(--gold2)}
     main{min-height:0;overflow:hidden;padding:clamp(5px,1.2vh,12px) clamp(9px,2vw,20px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:clamp(5px,1vh,10px)}
     .welcome{min-height:0;text-align:center;display:flex;flex-direction:column;justify-content:center;padding:0 4px}.eyebrow{color:var(--gold2);font-size:7px;font-weight:1000;letter-spacing:.25em}.welcome h1{margin:4px 0 3px;font-size:clamp(17px,4.3vw,30px);line-height:1.02;letter-spacing:-.035em;text-shadow:0 3px 18px #c9a96130}.welcome h1 span{color:var(--gold2)}.welcome p{margin:0;color:#c0d0c5;font-size:clamp(8px,1.7vw,10px)}
     .stage-wrap{position:relative;min-height:0;overflow:hidden;padding:clamp(6px,1.1vh,11px) clamp(7px,1.5vw,14px);border:1px solid #c9a96166;border-radius:15px;background:linear-gradient(180deg,#0d3023f5,#051710f7);box-shadow:0 12px 32px #0006;display:grid;grid-template-rows:auto minmax(65px,.9fr) minmax(76px,1fr) auto;gap:5px}
@@ -44,7 +44,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand"><div class="brand-mark" aria-label="Logo SHIFIR B">SB</div><div class="brand-copy"><strong>SHIFIR B BATTLE STUDIO</strong><small>INTELLIGENCE COMPETITION ARENA</small></div></div>
-      <div class="top-actions"><div class="xp-chip">✦ <b>-- XP</b></div><div class="level-chip">LV --</div></div>
+      <div class="top-actions"><button class="sound-toggle" id="soundToggle" type="button" aria-label="Matikan suara" aria-pressed="true" title="Suara aktif">♫</button><div class="xp-chip">✦ <b>-- XP</b></div><div class="level-chip">LV --</div></div>
     </header>
 
     <main>
@@ -100,6 +100,81 @@
       const modal = document.getElementById('matchModal');
       const toast = document.getElementById('toast');
       let toastTimer;
+
+      // Efek suara game dibuat langsung di browser (tanpa file audio eksternal).
+      // Audio baru berjalan setelah sentuhan pertama pengguna, mengikuti aturan browser.
+      const soundButton = document.getElementById('soundToggle');
+      let soundEnabled = true;
+      let audioContext = null;
+      try { soundEnabled = localStorage.getItem('shifirLobbySound') !== 'off'; } catch (_) {}
+      function updateSoundButton() {
+        soundButton.textContent = soundEnabled ? '♫' : '♪';
+        soundButton.setAttribute('aria-pressed', String(soundEnabled));
+        soundButton.setAttribute('aria-label', soundEnabled ? 'Matikan suara' : 'Nyalakan suara');
+        soundButton.title = soundEnabled ? 'Suara aktif' : 'Suara mati';
+      }
+      function getAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioContext) audioContext = new AudioCtx();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        return audioContext;
+      }
+      function tone(ctx, frequency, endFrequency, start, duration, volume, type) {
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = type || 'sine';
+        oscillator.frequency.setValueAtTime(frequency, start);
+        oscillator.frequency.exponentialRampToValueAtTime(Math.max(35, endFrequency), start + duration);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + Math.min(0.012, duration / 3));
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(start);
+        oscillator.stop(start + duration + 0.015);
+      }
+      function playUISound(kind) {
+        if (!soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.005;
+        if (kind === 'battle') {
+          tone(ctx, 260, 390, now, .16, .12, 'triangle');
+          tone(ctx, 390, 620, now + .075, .2, .095, 'sine');
+          tone(ctx, 130, 95, now, .22, .055, 'sine');
+        } else if (kind === 'select') {
+          tone(ctx, 520, 760, now, .09, .075, 'sine');
+          tone(ctx, 780, 980, now + .065, .11, .055, 'triangle');
+        } else if (kind === 'menu') {
+          tone(ctx, 430, 610, now, .075, .055, 'sine');
+          tone(ctx, 610, 470, now + .045, .09, .035, 'sine');
+        } else if (kind === 'close') {
+          tone(ctx, 520, 310, now, .12, .06, 'sine');
+        } else {
+          tone(ctx, 680, 470, now, .055, .045, 'triangle');
+        }
+      }
+      updateSoundButton();
+      soundButton.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem('shifirLobbySound', soundEnabled ? 'on' : 'off'); } catch (_) {}
+        updateSoundButton();
+        if (soundEnabled) playUISound('select');
+      });
+
+      // Satu pengendali untuk semua tombol lobby agar tidak ada suara ganda.
+      document.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button || button.id === 'soundToggle' || button.disabled) return;
+        let kind = 'click';
+        if (button.id === 'openMatchmaking') kind = 'battle';
+        else if (button.id === 'closeMatchmaking') kind = 'close';
+        else if (button.matches('[data-mode]')) kind = 'select';
+        else if (button.matches('[data-nav]')) kind = 'menu';
+        playUISound(kind);
+      }, true);
+
       function showToast(message) {
         toast.textContent = message;
         toast.classList.add('show');
