@@ -85,6 +85,24 @@
     .modal{border:1px solid #e4c77e;background:radial-gradient(ellipse at 50% 0%,#20563a,#071b12 68%);box-shadow:0 0 0 3px #d8b96a1c,0 25px 80px #000c;}
     .sound-toggle{border-color:#d9b96a77;background:#d9b96a18;box-shadow:0 0 14px #d9b96a18;}
     @media(prefers-reduced-motion:reduce){.search-btn:before{animation:none}}
+
+    /* ARENA STUDIO PREMIUM — desain panggung pertandingan fullscreen */
+    .arena-preview{isolation:isolate;padding:clamp(6px,1.4vh,14px) clamp(10px,2.6vw,30px) clamp(5px,1vh,10px);grid-template-rows:auto minmax(105px,1.15fr) minmax(95px,.9fr) auto;gap:clamp(5px,1vh,10px);background:radial-gradient(ellipse at 50% 5%,#1b6745 0%,#0b2d20 36%,#03110b 78%,#010805 100%)}
+    .arena-preview:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse 25% 65% at 7% 0%,#e5c36b25,transparent 75%),radial-gradient(ellipse 25% 65% at 93% 0%,#e5c36b25,transparent 75%),linear-gradient(90deg,#0005,transparent 18%,transparent 82%,#0005)}
+    .arena-top{min-height:0}.arena-brand{display:flex;align-items:center;gap:9px}.arena-emblem{width:clamp(30px,5vh,42px);height:clamp(30px,5vh,42px);display:grid;place-items:center;border:1px solid #f4dda0;border-radius:10px;background:linear-gradient(145deg,#f0d99f,#987239);color:#10291c;font-weight:1000;font-size:12px;box-shadow:0 0 20px #d7b86655}.arena-top h1{font-size:clamp(14px,2.5vw,24px);letter-spacing:.12em}.arena-top h1 span{color:#f0d99f}.arena-live{display:flex;align-items:center;gap:7px;color:#d5e3d9;font-size:8px;font-weight:900;letter-spacing:.13em}.arena-live i{width:7px;height:7px;border-radius:50%;background:#ff5c54;box-shadow:0 0 10px #ff5c54;animation:livePulse 1.4s infinite}.arena-live b{color:#d9b969}.arena-back{border-color:#d9bb7255;background:#071b13;color:#f3e5bd;letter-spacing:.08em}
+    .arena-mainstage{position:relative;min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(55px,.7fr) minmax(0,4fr) minmax(55px,.7fr);align-items:center;padding:clamp(8px,1.5vh,16px) clamp(5px,2vw,24px);border:1px solid #d9bb7277;border-radius:15px;background:linear-gradient(180deg,#123c2b,#061b12 75%,#020a06);box-shadow:0 10px 35px #0009,inset 0 0 40px #0008}
+    .arena-mainstage:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 8%,#e8cb7a08 8.2% 8.4%,transparent 8.6% 16%),radial-gradient(ellipse at 50% 100%,#d9b9692b,transparent 55%)}
+    .arena-truss{position:absolute;top:0;width:22%;height:8px;background:linear-gradient(90deg,transparent,#e6cb82,#fff1c2,#b48c45,transparent);filter:drop-shadow(0 0 9px #e8c76c);opacity:.8}.truss-left{left:4%;transform:rotate(8deg)}.truss-right{right:4%;transform:rotate(-8deg)}
+    .arena-sideinfo{z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:#b9cdbf}.arena-sideinfo small{font-size:6px;letter-spacing:.2em;color:#e5ca83}.arena-sideinfo b{font-size:clamp(8px,1.3vw,13px);color:#fff0c5;letter-spacing:.08em}.arena-sideinfo span{font-size:6px;letter-spacing:.12em}.side-light{width:70%;height:2px;margin-top:5px;background:linear-gradient(90deg,transparent,#e6c878,transparent);box-shadow:0 0 12px #e6c878}
+    .arena-center-screen{position:relative;z-index:2;min-width:0;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:7px 10px;border:1px solid #f1d99a;border-radius:9px;background:radial-gradient(ellipse at 50% 120%,#d9b96955,transparent 57%),linear-gradient(145deg,#06170f,#12462f 50%,#06170f);box-shadow:0 0 0 4px #d9b96914,0 0 32px #d9b96935,inset 0 0 35px #000b}
+    .arena-center-screen:before,.arena-center-screen:after{content:"";position:absolute;top:-25%;height:150%;width:13%;background:linear-gradient(180deg,#ffe6a455,transparent);filter:blur(12px);opacity:.6}.arena-center-screen:before{left:14%;transform:rotate(17deg)}.arena-center-screen:after{right:14%;transform:rotate(-17deg)}
+    .screen-topline,.screen-bottomline{position:relative;z-index:1;width:100%;display:flex;justify-content:space-between;gap:8px;color:#d7c18d;font-size:clamp(5px,.75vw,8px);font-weight:900;letter-spacing:.14em}.screen-orbit{position:absolute;top:19%;color:#f4dfa5;font-size:clamp(14px,2.2vw,24px);text-shadow:0 0 18px #e9ca76;animation:orbitGlow 3s ease-in-out infinite alternate}.screen-overline{position:relative;z-index:1;margin-top:17px;color:#e4cf96;font-size:clamp(6px,.9vw,9px);letter-spacing:.3em;font-weight:900}.arena-center-screen>strong{position:relative;z-index:1;margin:3px 0;color:#fff8e7;font-size:clamp(18px,4.4vw,44px);line-height:1;letter-spacing:.08em;text-shadow:0 0 22px #e4c77c99,0 3px 4px #000}.arena-center-screen>strong em{color:#f1d99c;font-style:normal}.screen-divider{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:5px 0 8px;color:#b8cbbd;font-size:clamp(5px,.75vw,8px);letter-spacing:.2em}.screen-divider i{width:clamp(15px,3vw,40px);height:1px;background:#d9b969}.screen-bottomline{justify-content:center;gap:clamp(8px,2vw,25px)}.screen-bottomline b{color:#fff0c5}.arena-floor-glow{position:absolute;bottom:0;left:18%;right:18%;height:9px;background:#e6c878;filter:blur(18px);opacity:.5}
+    .arena-contestants{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px}.contestant-heading{display:flex;align-items:center;justify-content:space-between;color:#e8d39d;font-size:7px;font-weight:1000;letter-spacing:.2em}.contestant-heading small{color:#9fb8a8;font-size:6px;letter-spacing:.12em}.arena-podiums{min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:stretch}.arena-podium{position:relative;min-width:0;height:100%;padding:5px 3px;border:1px solid #d9b96966;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#194a34ed,#071b12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:inset 0 0 20px #d9b9690d,0 5px 15px #0005}.arena-podium:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,#f4dfa5,transparent);box-shadow:0 0 10px #e5c777}.arena-podium small{font-size:clamp(5px,.8vw,8px);color:#e4cb8e;font-weight:1000;letter-spacing:.12em}.contestant-avatar{width:clamp(22px,4.5vh,38px);height:clamp(22px,4.5vh,38px);display:grid;place-items:center;border:1px solid #e7d39e;border-radius:50%;background:radial-gradient(circle at 35% 25%,#e6d19a,#876b37);color:#123322;font-size:clamp(12px,2vw,20px);box-shadow:0 0 13px #d9b96933}.arena-podium b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dce8de;font-size:clamp(5px,.85vw,9px)}.arena-podium span{color:#f2d994;font-size:clamp(12px,2.2vw,22px);font-weight:1000}.arena-podium>i{width:75%;height:2px;margin-top:1px;background:linear-gradient(90deg,transparent,#d9b969,transparent)}.arena-podium.podium-center{border-color:#f4dfa5;background:linear-gradient(180deg,#315c3d,#0b2418);box-shadow:0 0 18px #d9b96930,inset 0 0 22px #d9b96917}
+    .arena-bottom-hud{position:relative;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.hud-round{min-width:0;display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #d9b96945;border-radius:8px;background:linear-gradient(100deg,#123a29,#06170f);box-shadow:0 4px 13px #0005}.hud-round.active{border-color:#e8ce8c;box-shadow:0 0 15px #d9b96922}.hud-number{width:clamp(24px,4vh,34px);height:clamp(24px,4vh,34px);flex:0 0 auto;display:grid;place-items:center;border:1px solid #d9b969;background:#d9b96916;border-radius:7px;color:#f0d99f;font-size:10px;font-weight:1000}.hud-round div{min-width:0;display:flex;flex-direction:column;gap:2px}.hud-round small{color:#d9b969;font-size:6px;letter-spacing:.15em}.hud-round b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f3eee1;font-size:clamp(7px,1vw,10px)}.hud-round em{color:#91aa9a;font-size:5px;font-style:normal;letter-spacing:.12em}.hud-round>strong{margin-left:auto;color:#f0d99f;font-size:clamp(12px,2vw,20px);white-space:nowrap}.hud-vs{color:#e7cc86;font-size:9px;font-weight:1000;text-shadow:0 0 12px #d9b969}.arena-note{position:absolute;bottom:-1px;left:0;right:0;margin:0;text-align:center;color:#829b8c;font-size:5px;letter-spacing:.1em;transform:translateY(100%)}
+    @keyframes livePulse{50%{opacity:.35;box-shadow:0 0 2px #ff5c54}}@keyframes orbitGlow{to{transform:scale(1.2);text-shadow:0 0 25px #fff0b3}}
+    @media(orientation:landscape) and (max-height:620px){.arena-preview{grid-template-rows:auto minmax(90px,1.1fr) minmax(75px,.85fr) auto;gap:5px;padding:5px 14px 7px}.arena-top h1{font-size:15px}.arena-mainstage{padding:5px 12px}.arena-center-screen>strong{font-size:clamp(17px,4vw,32px)}.screen-orbit{top:13%}.arena-podium{padding:3px 2px;gap:2px}.contestant-avatar{width:23px;height:23px}.hud-round{padding:4px 7px}.arena-note{font-size:4px}}
+    @media(max-width:520px) and (orientation:portrait){.arena-preview{grid-template-rows:auto minmax(100px,.9fr) minmax(105px,.8fr) auto;padding:8px;gap:6px}.arena-live{display:none}.arena-mainstage{grid-template-columns:38px minmax(0,1fr) 38px;padding:7px 4px}.arena-sideinfo b{font-size:7px}.arena-sideinfo small,.arena-sideinfo span{font-size:5px}.arena-center-screen>strong{font-size:clamp(16px,5vw,25px)}.arena-podium small{font-size:5px}.arena-podium b{font-size:5px}.contestant-avatar{width:22px;height:22px}.hud-round{gap:4px;padding:5px}.hud-round em{display:none}.hud-round b{font-size:6px}.hud-round>strong{font-size:11px}.arena-note{display:none}}
+
   </style>
 </head>
 <body>
@@ -132,11 +150,41 @@
     </section>
   </div>
   <section class="arena-preview" id="arenaPreview" aria-label="Pratinjau Arena Cerdas Cermat" hidden>
-    <div class="arena-top"><div><small>SHIFIR B BATTLE STUDIO PRESENTS</small><h1>ARENA <span> CERDAS CERMAT</span></h1></div><button type="button" id="backToLobby" class="arena-back">KEMBALI</button></div>
-    <div class="arena-stage-screen"><small>PERTANDINGAN UTAMA</small><strong>THE BATTLE BEGINS</strong><span>5 PESERTA · 1 PERTANDINGAN · 1 JUARA</span></div>
-    <div class="arena-podiums"><div class="arena-podium"><small>PODIUM 01</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 02</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 03</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 04</small><b>MENUNGGU</b><span>0</span></div><div class="arena-podium"><small>PODIUM 05</small><b>MENUNGGU</b><span>0</span></div></div>
-    <div class="arena-rounds"><div class="round-card"><small>BABAK 1</small><b>PERTANYAAN BERGILIR</b><strong>0 / 10</strong><span>Giliran peserta satu per satu</span></div><div class="round-card"><small>BABAK 2</small><b>PERTANYAAN REBUTAN</b><strong>0 / 10</strong><span>Semua peserta dapat berebut</span></div></div>
-    <p class="arena-note">PRATINJAU TAMPILAN ARENA · Soal, jawaban, giliran, dan skor akan diaktifkan setelah integrasi sistem pertandingan.</p>
+    <div class="arena-top">
+      <div class="arena-brand"><span class="arena-emblem">SB</span><div><small>SHIFIR B BATTLE STUDIO</small><h1>GRAND <span>QUIZ ARENA</span></h1></div></div>
+      <div class="arena-live"><i></i> LIVE STUDIO <b>●</b> 5 PLAYER</div>
+      <button type="button" id="backToLobby" class="arena-back">‹ LOBBY</button>
+    </div>
+    <div class="arena-mainstage">
+      <div class="arena-truss truss-left"></div><div class="arena-truss truss-right"></div>
+      <div class="arena-sideinfo side-left"><small>FORMAT</small><b>1 VS 1 VS 1</b><span>FIVE PLAYERS</span><div class="side-light"></div></div>
+      <div class="arena-sideinfo side-right"><small>CHALLENGE</small><b>20 SOAL</b><span>2 ROUNDS</span><div class="side-light"></div></div>
+      <div class="arena-center-screen">
+        <div class="screen-topline"><span>✦ SHIFIR B ORIGINAL SHOW</span><span>SEASON 01 · MATCH 001</span></div>
+        <div class="screen-orbit">✦</div>
+        <small class="screen-overline">WELCOME TO THE BATTLE</small>
+        <strong>ARENA <em>CERDAS CERMAT</em></strong>
+        <div class="screen-divider"><i></i><span>THINK FAST · ANSWER SMART</span><i></i></div>
+        <div class="screen-bottomline"><span>10 SOAL BERGILIR</span><b>VS</b><span>10 SOAL REBUTAN</span></div>
+      </div>
+      <div class="arena-floor-glow"></div>
+    </div>
+    <div class="arena-contestants">
+      <div class="contestant-heading"><span>THE CONTESTANTS</span><small>5 PODIUM · 1 CHAMPION</small></div>
+      <div class="arena-podiums">
+        <div class="arena-podium"><small>PLAYER 01</small><div class="contestant-avatar">♟</div><b>MENUNGGU</b><span>00</span><i></i></div>
+        <div class="arena-podium"><small>PLAYER 02</small><div class="contestant-avatar">♟</div><b>MENUNGGU</b><span>00</span><i></i></div>
+        <div class="arena-podium podium-center"><small>PLAYER 03</small><div class="contestant-avatar">♟</div><b>MENUNGGU</b><span>00</span><i></i></div>
+        <div class="arena-podium"><small>PLAYER 04</small><div class="contestant-avatar">♟</div><b>MENUNGGU</b><span>00</span><i></i></div>
+        <div class="arena-podium"><small>PLAYER 05</small><div class="contestant-avatar">♟</div><b>MENUNGGU</b><span>00</span><i></i></div>
+      </div>
+    </div>
+    <div class="arena-bottom-hud">
+      <div class="hud-round active"><span class="hud-number">01</span><div><small>ROUND ONE</small><b>SOAL BERGILIR</b><em>10 QUESTIONS</em></div><strong>0/10</strong></div>
+      <div class="hud-vs">VS</div>
+      <div class="hud-round"><span class="hud-number">02</span><div><small>ROUND TWO</small><b>SOAL REBUTAN</b><em>BUZZER BATTLE</em></div><strong>0/10</strong></div>
+      <p class="arena-note">PRATINJAU DESAIN ARENA · PERTANDINGAN ONLINE AKAN DIAKTIFKAN PADA TAHAP INTEGRASI</p>
+    </div>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
