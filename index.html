@@ -147,9 +147,65 @@
       .arena-orbit-camera{animation:none;transform:rotateY(-2deg)}
     }
 
+
+    /* AVATAR CHARACTER STUDIO — layar pemilihan karakter */
+    .avatar-studio{position:fixed;z-index:100;inset:0;display:flex;align-items:stretch;justify-content:center;overflow:auto;padding:clamp(10px,2.5vw,28px);background:radial-gradient(ellipse at 50% -10%,#276d4b 0%,#0b2b1e 42%,#020906 100%);color:#f8f1df}
+    .avatar-studio[hidden]{display:none}
+    .studio-shell{width:min(1120px,100%);min-height:min(760px,100%);margin:auto;display:grid;grid-template-columns:minmax(230px,.82fr) minmax(0,1.7fr);gap:clamp(12px,2vw,24px)}
+    .studio-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:570px;padding:clamp(18px,3vw,32px);border:1px solid #d9bc6b88;border-radius:24px;background:linear-gradient(160deg,#174b34,#06170f 75%);box-shadow:0 25px 65px #0008}
+    .studio-hero:before{content:"";position:absolute;z-index:-1;inset:-10%;background:radial-gradient(ellipse at 50% 25%,#e6c77536,transparent 36%),repeating-conic-gradient(from 0deg at 50% 0%,#f7df9c0a 0deg 8deg,transparent 8deg 20deg);animation:studioGlow 12s ease-in-out infinite alternate}
+    @keyframes studioGlow{to{transform:scale(1.1) rotate(3deg);filter:brightness(1.25)}}
+    .studio-brand{font-size:10px;letter-spacing:.2em;color:#e9d39a;font-weight:1000}.studio-brand span{display:block;margin-top:7px;font-size:8px;color:#a9c6b4;letter-spacing:.14em}
+    .studio-headline{margin-top:25px}.studio-headline .mini{font-size:9px;letter-spacing:.25em;color:#e6c775;font-weight:900}.studio-headline h1{font-size:clamp(27px,3.4vw,43px);line-height:.99;letter-spacing:-.05em;margin:12px 0}.studio-headline h1 em{font-style:normal;color:#f0d58c}.studio-headline p{max-width:330px;color:#b8cdbf;font-size:12px;line-height:1.7}
+    .avatar-preview-stage{position:relative;min-height:255px;display:flex;align-items:center;justify-content:center;margin-top:8px;overflow:hidden;border:1px solid #e9d39a55;border-radius:18px;background:radial-gradient(ellipse at 50% 85%,#d6b45b32,transparent 55%),linear-gradient(180deg,#0c3825aa,#04140d)}
+    .avatar-preview-stage:before{content:"";position:absolute;bottom:14px;width:72%;height:30px;border:1px solid #d9bc6b77;border-radius:50%;box-shadow:0 0 30px #e8c87535,inset 0 0 22px #e8c87525;transform:perspective(120px) rotateX(45deg)}
+    .preview-spotlight{position:absolute;top:-25px;width:120px;height:230px;background:linear-gradient(#e8d08c30,transparent);filter:blur(14px);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+    .preview-character{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 14px 12px #0008);animation:avatarFloat 3.5s ease-in-out infinite}
+    @keyframes avatarFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-7px)}}
+    .preview-character .person{font-size:clamp(94px,12vw,145px);line-height:1.1;text-shadow:0 0 25px #e6c77535}.preview-outfit{margin-top:4px;padding:7px 12px;border:1px solid #e6c77566;border-radius:30px;background:#06170fe8;color:#f1d994;font-size:9px;font-weight:900;letter-spacing:.12em}
+    .preview-name{margin-top:14px;text-align:center}.preview-name strong{display:block;font-size:18px}.preview-name span{display:block;margin-top:5px;color:#b3c9b9;font-size:10px}
+    .studio-side{min-width:0;display:flex;flex-direction:column;padding:clamp(15px,2.4vw,26px);border:1px solid #d9bc6b55;border-radius:24px;background:linear-gradient(160deg,#0d3022f5,#06140df7);box-shadow:0 25px 65px #0007}
+    .studio-side-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.studio-side-top h2{margin:0;font-size:clamp(20px,2.5vw,29px)}.studio-side-top p{margin:7px 0 0;color:#a9c1b2;font-size:11px;line-height:1.5}.studio-step{flex:none;padding:7px 9px;border:1px solid #d9bc6b66;border-radius:9px;color:#e9d39a;font-size:9px;font-weight:900}
+    .studio-filters{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 13px}.studio-filter{padding:9px 13px;border:1px solid #d9bc6b44;border-radius:10px;background:#ffffff08;color:#c0d1c5;font-size:10px;font-weight:900;cursor:pointer}.studio-filter.active{background:linear-gradient(135deg,#f0d99f,#c9a961);color:#132a1d;border-color:#f5e2aa;box-shadow:0 4px 14px #c9a96122}
+    .avatar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:auto;min-height:0;padding:2px 3px 12px;align-content:start}
+    .avatar-option{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 5px 10px;border:1px solid #d9bc6b35;border-radius:15px;background:linear-gradient(160deg,#15402c,#081c13);color:#f8f1df;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;overflow:hidden}
+    .avatar-option:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--outfit,#c9a961);opacity:.7}.avatar-option:hover{transform:translateY(-3px);border-color:#e9d39a99}.avatar-option.selected{border:2px solid #f1d58b;background:linear-gradient(160deg,#27563b,#102a1d);box-shadow:0 0 0 3px #e8c87518,0 8px 20px #0004}.avatar-option.selected:after{content:"✓";position:absolute;top:7px;right:7px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#efd58e;color:#143321;font-size:12px;font-weight:1000}
+    .avatar-mini-stage{width:100%;height:clamp(85px,11vh,115px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at 50% 100%,var(--outfit,#c9a961)30,transparent 68%),linear-gradient(180deg,#ffffff08,#00000018)}
+    .avatar-mini-stage:after{content:"";position:absolute;bottom:5px;width:58%;height:8px;border-radius:50%;background:#0005;filter:blur(5px)}
+    .avatar-mini-figure{position:relative;z-index:1;font-size:clamp(48px,5.8vw,67px);line-height:1;filter:drop-shadow(0 7px 5px #0006);transition:transform .2s}.avatar-option:hover .avatar-mini-figure{transform:scale(1.08) translateY(-2px)}
+    .avatar-option strong{font-size:10px;text-align:center;line-height:1.2}.avatar-option small{font-size:8px;color:#a9c1b2;text-align:center;line-height:1.35}
+    .studio-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid #d9bc6b35}.studio-hint{color:#9eb6a7;font-size:9px;line-height:1.5}.studio-hint b{color:#e9d39a}.studio-confirm{flex:none;min-height:43px;padding:0 18px;border:1px solid #f5e2aa;border-radius:11px;background:linear-gradient(180deg,#f4dfa4,#c9a961);color:#142c1d;font-size:10px;font-weight:1000;letter-spacing:.06em;box-shadow:0 7px 18px #0004;cursor:pointer}.studio-confirm:active{transform:scale(.98)}
+    @media(max-width:700px){.avatar-studio{padding:8px}.studio-shell{grid-template-columns:1fr;gap:9px}.studio-hero{min-height:0;padding:14px 16px;border-radius:17px;display:grid;grid-template-columns:1fr minmax(105px,.65fr);gap:8px}.studio-brand{font-size:8px}.studio-brand span{font-size:6px}.studio-headline{margin-top:13px}.studio-headline .mini{font-size:7px}.studio-headline h1{font-size:clamp(22px,6vw,31px);margin:7px 0}.studio-headline p{font-size:9px;line-height:1.45;margin:0}.avatar-preview-stage{min-height:150px;margin:0}.preview-character .person{font-size:75px}.preview-outfit{font-size:7px;padding:5px 7px}.preview-name{margin-top:7px}.preview-name strong{font-size:13px}.preview-name span{font-size:8px}.studio-side{padding:13px;border-radius:17px}.studio-side-top h2{font-size:19px}.studio-side-top p{font-size:9px;margin-top:4px}.studio-step{font-size:8px;padding:6px}.studio-filters{margin:12px 0 9px;gap:5px}.studio-filter{padding:8px 10px;font-size:9px}.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:36vh}.avatar-option{padding:7px 4px;border-radius:11px;gap:5px}.avatar-mini-stage{height:75px}.avatar-mini-figure{font-size:47px}.avatar-option strong{font-size:9px}.avatar-option small{font-size:7px}.studio-footer{padding-top:10px}.studio-hint{font-size:8px}.studio-confirm{min-height:39px;padding:0 12px;font-size:9px}}
+    @media(max-width:380px){.studio-hero{grid-template-columns:1fr 105px;padding:11px}.avatar-preview-stage{min-height:135px}.preview-character .person{font-size:65px}.studio-headline h1{font-size:21px}.avatar-grid{gap:5px}.avatar-mini-stage{height:65px}.avatar-mini-figure{font-size:42px}.studio-footer{align-items:flex-start}.studio-confirm{padding:0 9px}}
+    @media(prefers-reduced-motion:reduce){.studio-hero:before,.preview-character{animation:none}.avatar-option{transition:none}}
+
   </style>
 </head>
 <body>
+
+  <section class="avatar-studio" id="avatarStudio" aria-label="Studio pemilihan avatar">
+    <div class="studio-shell">
+      <aside class="studio-hero">
+        <div class="studio-brand">SHIFIR B <span>CHARACTER CREATION STUDIO · 01</span></div>
+        <div class="studio-headline"><div class="mini">YOUR IDENTITY · YOUR STYLE</div><h1>PILIH<br>AVATAR<br><em>JUARAMU.</em></h1><p>Masuki studio karakter, pilih penampilan yang paling mewakili dirimu, lalu bersiap jadi bintang di arena cerdas cermat.</p></div>
+        <div>
+          <div class="avatar-preview-stage"><div class="preview-spotlight"></div><div class="preview-character"><span class="person" id="studioPreviewPerson">👩🏻‍🎓</span><span class="preview-outfit" id="studioPreviewOutfit">SERAGAM AKADEMIK</span></div></div>
+          <div class="preview-name"><strong id="studioPreviewName">Alya · Sang Bintang</strong><span id="studioPreviewDesc">Karakter pilihanmu akan tampil di profil</span></div>
+        </div>
+      </aside>
+      <section class="studio-side">
+        <div class="studio-side-top"><div><h2>Character Studio</h2><p>Pilih karakter cewek atau cowok dengan gaya dan pakaian berbeda.</p></div><span class="studio-step">LANGKAH 01 / 02</span></div>
+        <div class="studio-filters" role="group" aria-label="Filter avatar">
+          <button type="button" class="studio-filter active" data-avatar-filter="all">✦ Semua</button>
+          <button type="button" class="studio-filter" data-avatar-filter="female">♀ Cewek</button>
+          <button type="button" class="studio-filter" data-avatar-filter="male">♂ Cowok</button>
+        </div>
+        <div class="avatar-grid" id="avatarGrid" aria-label="Daftar avatar"></div>
+        <div class="studio-footer"><div class="studio-hint">✧ <b id="studioSelectedLabel">Belum memilih</b><br>Avatar tersimpan di perangkat ini.</div><button class="studio-confirm" id="confirmAvatar" type="button">GUNAKAN AVATAR →</button></div>
+      </section>
+    </div>
+  </section>
+
   <div class="app">
     <header class="topbar">
       <div class="brand"><div class="brand-mark" aria-label="Logo SHIFIR B">SB</div><div class="brand-copy"><strong>SHIFIR B CERDAS CERMAT</strong><small>INTELLIGENCE COMPETITION ARENA</small></div></div>
@@ -226,6 +282,75 @@
       const modal = document.getElementById('matchModal');
       const toast = document.getElementById('toast');
       let toastTimer;
+
+      // Studio avatar. Jika proyek utama memiliki autentikasi sendiri, panggil
+      // window.showAvatarStudio() setelah login berhasil.
+      const avatarStudio = document.getElementById('avatarStudio');
+      const avatarGrid = document.getElementById('avatarGrid');
+      const avatarCatalog = [
+        {id:'alya',gender:'female',emoji:'👩🏻‍🎓',name:'Alya',style:'Seragam akademik',desc:'Sang Bintang',color:'#d9b85f'},
+        {id:'naya',gender:'female',emoji:'👩🏽‍💻',name:'Naya',style:'Jaket techwear',desc:'Genius Digital',color:'#5cae91'},
+        {id:'zahra',gender:'female',emoji:'🧕🏻',name:'Zahra',style:'Hijab elegan',desc:'Cerdas & Santun',color:'#b68be0'},
+        {id:'salsa',gender:'female',emoji:'👩🏼‍🎤',name:'Salsa',style:'Jaket varsity',desc:'Bintang Panggung',color:'#e68b9a'},
+        {id:'putri',gender:'female',emoji:'👩🏾‍🔬',name:'Putri',style:'Jas ilmuwan',desc:'Ilmuwan Muda',color:'#6aa9dc'},
+        {id:'kirana',gender:'female',emoji:'👸🏻',name:'Kirana',style:'Busana kerajaan',desc:'Ratu Strategi',color:'#e2b65e'},
+        {id:'rafi',gender:'male',emoji:'👨🏻‍🎓',name:'Rafi',style:'Seragam akademik',desc:'Sang Juara',color:'#d9b85f'},
+        {id:'bima',gender:'male',emoji:'👨🏽‍💻',name:'Bima',style:'Jaket techwear',desc:'Master Digital',color:'#5cae91'},
+        {id:'faris',gender:'male',emoji:'🧑🏽‍🚀',name:'Faris',style:'Jas penjelajah',desc:'Penjelajah Ilmu',color:'#6aa9dc'},
+        {id:'dimas',gender:'male',emoji:'👨🏼‍🍳',name:'Dimas',style:'Jaket chef',desc:'Kreator Hebat',color:'#e68b9a'},
+        {id:'arkan',gender:'male',emoji:'🧑🏻‍🔬',name:'Arkan',style:'Jas ilmuwan',desc:'Ahli Strategi',color:'#b68be0'},
+        {id:'kevin',gender:'male',emoji:'🦸🏻‍♂️',name:'Kevin',style:'Kostum pahlawan',desc:'Pahlawan Kelas',color:'#e2b65e'}
+      ];
+      let selectedAvatarId = '';
+      let avatarFilter = 'all';
+      try { selectedAvatarId = localStorage.getItem('shifirSelectedAvatar') || ''; } catch (_) {}
+      function renderAvatarStudio() {
+        const list = avatarCatalog.filter(a => avatarFilter === 'all' || a.gender === avatarFilter);
+        avatarGrid.innerHTML = list.map(a => `<button type="button" class="avatar-option${a.id===selectedAvatarId?' selected':''}" data-avatar-id="${a.id}" style="--outfit:${a.color}" aria-pressed="${a.id===selectedAvatarId}"><span class="avatar-mini-stage"><span class="avatar-mini-figure">${a.emoji}</span></span><strong>${a.name}</strong><small>${a.style}</small></button>`).join('');
+        const chosen = avatarCatalog.find(a => a.id === selectedAvatarId) || avatarCatalog[0];
+        if (!avatarCatalog.some(a => a.id === selectedAvatarId)) selectedAvatarId = '';
+        document.getElementById('studioPreviewPerson').textContent = chosen.emoji;
+        document.getElementById('studioPreviewOutfit').textContent = chosen.style.toUpperCase();
+        document.getElementById('studioPreviewName').textContent = chosen.name + ' · ' + chosen.desc;
+        document.getElementById('studioPreviewDesc').textContent = selectedAvatarId ? 'Karakter pilihanmu siap memasuki arena' : 'Pilih salah satu karakter untuk melihat pratinjau';
+        document.getElementById('studioSelectedLabel').textContent = selectedAvatarId ? chosen.name + ' dipilih' : 'Pilih avatar favoritmu';
+        avatarGrid.querySelectorAll('[data-avatar-id]').forEach(button => button.addEventListener('click', () => {
+          selectedAvatarId = button.dataset.avatarId;
+          renderAvatarStudio();
+          playUISound('select');
+        }));
+      }
+      document.querySelectorAll('[data-avatar-filter]').forEach(button => button.addEventListener('click', () => {
+        avatarFilter = button.dataset.avatarFilter;
+        document.querySelectorAll('[data-avatar-filter]').forEach(b => b.classList.toggle('active', b === button));
+        renderAvatarStudio();
+        playUISound('menu');
+      }));
+      window.showAvatarStudio = function() {
+        avatarStudio.hidden = false;
+        renderAvatarStudio();
+      };
+      document.getElementById('confirmAvatar').addEventListener('click', () => {
+        if (!selectedAvatarId) {
+          showToast('Pilih salah satu avatar terlebih dahulu.');
+          return;
+        }
+        const chosen = avatarCatalog.find(a => a.id === selectedAvatarId);
+        try { localStorage.setItem('shifirSelectedAvatar', chosen.id); } catch (_) {}
+        const playerAvatar = document.querySelector('.player-avatar');
+        if (playerAvatar) playerAvatar.textContent = chosen.emoji;
+        const playerInfo = document.querySelector('.player-info');
+        if (playerInfo) {
+          const title = playerInfo.querySelector('strong');
+          const subtitle = playerInfo.querySelector('small');
+          if (title) title.textContent = chosen.name + ' · ' + chosen.desc;
+          if (subtitle) subtitle.textContent = chosen.style + ' · Avatar terpilih';
+        }
+        avatarStudio.hidden = true;
+        playUISound('select');
+        showToast('Avatar ' + chosen.name + ' berhasil dipilih!');
+      });
+      renderAvatarStudio();
 
       // Efek suara game dibuat langsung di browser (tanpa file audio eksternal).
       // Audio baru berjalan setelah sentuhan pertama pengguna, mengikuti aturan browser.
